@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Exclude role-based dashboards and LMS portals from public search indexing
+Disallow: /student
+Disallow: /parent
+Disallow: /teacher
+Disallow: /admin
+Disallow: /lms
+
+Sitemap: https://kalvinet.edu.in/sitemap.xml
