@@ -58,14 +58,14 @@ export function HomePage() {
 
   return (
     <div className="bg-background text-foreground">
-      {/* 1. K12-Inspired Rounded Royal-Blue Hero Banner */}
+      {/* 1. K12-Inspired Rounded Primary-Blue Hero Banner */}
       <section className="bg-[#EAF5FF] py-6 sm:py-10">
         <Container>
-          <div className="relative overflow-hidden rounded-[28px] bg-[#0B3BD6] px-6 py-10 text-white shadow-[var(--shadow-lg)] sm:rounded-[36px] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+          <div className="relative overflow-hidden rounded-[28px] bg-primary px-6 py-10 text-white shadow-[var(--shadow-lg)] sm:rounded-[36px] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
             {/* Subtle geometric diagonal accent */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#1E50EA]/60"
+              className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#2453A8]/60"
             />
 
             {/* Floating "Let's talk" pill (top-right on desktop) */}
