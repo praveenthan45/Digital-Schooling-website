@@ -5,11 +5,9 @@ import {
   BookOpen,
   ArrowRight,
   GraduationCap,
-  Info,
   ClipboardCheck,
   Languages,
 } from 'lucide-react';
-import { DEMONSTRATION_NOTICE } from '@/mockData/academicDiscovery';
 import { academicService } from '@/services/academicService';
 import { useMockQuery } from '@/hooks/useMockQuery';
 import { formatINR } from '@/utils/formatters';
@@ -73,12 +71,6 @@ export function GradeStagePage({ bandId }) {
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {band.summary}
               </p>
-
-              {/* Instruction Language & Demo Notice */}
-              <div className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4 text-xs leading-relaxed text-muted-foreground">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-                <span>{DEMONSTRATION_NOTICE}</span>
-              </div>
 
               {/* 2. Interactive Grade Selector */}
               <div className="space-y-2 pt-2">

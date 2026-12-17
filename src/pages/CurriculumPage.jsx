@@ -3,7 +3,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Info,
   BookOpen,
   CheckCircle2,
   ArrowRight,
@@ -12,7 +11,6 @@ import { getAllCurricula } from '@/config/curricula.config';
 import {
   ACADEMIC_YEARS,
   CURRICULUM_EXPLORER_DATA,
-  DEMONSTRATION_NOTICE,
   STAGE_DETAILS,
 } from '@/mockData/academicDiscovery';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -20,6 +18,9 @@ import { PageTransition } from '@/components/ui/PageTransition';
 import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroCurriculumJpg from '@/assets/images/hero-curriculum-teacher.jpg';
+import heroCurriculumWebp from '@/assets/images/hero-curriculum-teacher.webp';
 import { Button } from '@/components/ui/Button';
 import { DownloadableResources } from '@/components/academics/DownloadableResources';
 import { CourseComparison } from '@/components/academics/CourseComparison';
@@ -77,22 +78,25 @@ export function CurriculumPage() {
       <div className="py-12 sm:py-16">
         <Container className="space-y-14">
           {/* Header */}
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-              Curriculum Explorer
-            </p>
-            <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
-              Explore Syllabus, Chapters & Sample Lessons
-            </h1>
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Filter by academic year, curriculum board, grade, subject, and chapter. Built around{' '}
-              <strong className="text-foreground">Tamil Nadu State Board (Samacheer Kalvi)</strong>{' '}
-              with an extensible structure for additional Indian curricula.
-            </p>
-            <div className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4 text-xs text-muted-foreground">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-              <span>{DEMONSTRATION_NOTICE}</span>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                Curriculum Explorer
+              </p>
+              <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
+                Explore Syllabus, Chapters &amp; Sample Lessons
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Filter by academic year, curriculum board, grade, subject, and chapter. Built around{' '}
+                <strong className="text-foreground">Tamil Nadu State Board (Samacheer Kalvi)</strong>{' '}
+                with an extensible structure for additional Indian curricula.
+              </p>
             </div>
+            <PageHeroMedia
+              webpSrc={heroCurriculumWebp}
+              fallbackSrc={heroCurriculumJpg}
+              alt="South Indian mathematics teacher presenting geometry concepts on an interactive board"
+            />
           </div>
 
           {/* 5-Filter Curriculum Explorer Bar */}

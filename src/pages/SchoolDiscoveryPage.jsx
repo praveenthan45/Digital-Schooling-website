@@ -4,12 +4,15 @@ import {
   MapPin,
   RotateCcw,
   ArrowRight,
-  Info,
   Clock,
   BookOpen,
   Languages,
+  Search,
 } from 'lucide-react';
-import { SOUTH_INDIA_STATES_META } from '@/mockData/regionalDiscovery';
+import {
+  SOUTH_INDIA_STATES_META,
+  getFeeBandKeyForGrade,
+} from '@/mockData/regionalDiscovery';
 import { regionalDiscoveryService } from '@/services/regionalDiscoveryService';
 import { useMockQuery } from '@/hooks/useMockQuery';
 import { formatINR } from '@/utils/formatters';
@@ -20,6 +23,9 @@ import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroSchoolsJpg from '@/assets/images/hero-schools-student.jpg';
+import heroSchoolsWebp from '@/assets/images/hero-schools-student.webp';
 import { Modal } from '@/components/ui/Modal';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { SouthIndiaInteractiveMap } from '@/components/discovery/SouthIndiaInteractiveMap';
@@ -38,10 +44,11 @@ const PROGRAM_TYPES = [
 export function SchoolDiscoveryPage() {
   const [searchParams] = useSearchParams();
 
-  const [stateFilter, setStateFilter] = useState('Tamil Nadu');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [stateFilter, setStateFilter] = useState(searchParams.get('state') || 'All States');
   const [district, setDistrict] = useState(searchParams.get('district') || 'All Districts');
-  const [pinCode, setPinCode] = useState(searchParams.get('q') || '');
-  const [grade, setGrade] = useState('All Grades');
+  const [pinCode, setPinCode] = useState('');
+  const [grade, setGrade] = useState(searchParams.get('grade') || 'All Grades');
   const [curriculum, setCurriculum] = useState('All Curricula');
   const [teachingLanguage, setTeachingLanguage] = useState('All Languages');
   const [academicYear, setAcademicYear] = useState('All Years');
@@ -72,6 +79,7 @@ export function SchoolDiscoveryPage() {
   };
 
   const resetFilters = () => {
+    setSearchQuery('');
     setStateFilter('All States');
     setDistrict('All Districts');
     setPinCode('');
@@ -85,6 +93,7 @@ export function SchoolDiscoveryPage() {
   const { data: programs, loading } = useMockQuery(
     () =>
       regionalDiscoveryService.searchPrograms({
+        query: searchQuery,
         state: stateFilter,
         district,
         pinCode: pinError ? '' : pinCode,
@@ -95,6 +104,7 @@ export function SchoolDiscoveryPage() {
         programType,
       }),
     [
+      searchQuery,
       stateFilter,
       district,
       pinCode,
@@ -106,6 +116,8 @@ export function SchoolDiscoveryPage() {
       programType,
     ]
   );
+
+  const selectedGradeBandKey = grade !== 'All Grades' ? getFeeBandKeyForGrade(grade) : null;
 
   return (
     <PageTransition>
@@ -119,27 +131,26 @@ export function SchoolDiscoveryPage() {
       <div className="py-12 sm:py-16">
         <Container className="space-y-10">
           {/* Header */}
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-              South India Geographical Discovery
-            </p>
-            <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
-              Find Digital Programs Across South India
-            </h1>
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Explore programs by Indian state, district, and 6-digit PIN code.{' '}
-              <strong className="text-foreground">Tamil Nadu</strong> is our initial academic focus
-              for demonstration programs; neighboring states are shown as planned regional
-              expansion.
-            </p>
-            <div className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4 text-xs text-muted-foreground">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
-              <span>
-                Transparency Note: Available programs in Tamil Nadu are structured demonstration
-                offerings. Planned expansion entries indicate future roadmap regions and do not
-                represent existing physical campuses or official partnerships.
-              </span>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                South India Geographical Discovery
+              </p>
+              <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
+                Find Digital Programs Across South India
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Explore programs by Indian state, district, and 6-digit PIN code.{' '}
+                <strong className="text-foreground">Tamil Nadu</strong> is our initial academic focus
+                for demonstration programs; neighboring states are shown as planned regional
+                expansion.
+              </p>
             </div>
+            <PageHeroMedia
+              webpSrc={heroSchoolsWebp}
+              fallbackSrc={heroSchoolsJpg}
+              alt="South Indian student wearing headphones and taking notes during an online class"
+            />
           </div>
 
           {/* Map + 8-Filter Connected System */}
@@ -152,10 +163,10 @@ export function SchoolDiscoveryPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-7">
-              <Card className="p-6">
-                <div className="mb-4 flex items-center justify-between">
+              <Card className="p-6 space-y-5">
+                <div className="flex items-center justify-between">
                   <h2 className="font-display text-lg font-bold text-foreground">
-                    Filter Regional Programs
+                    Find a School Across South India
                   </h2>
                   <button
                     type="button"
@@ -165,6 +176,24 @@ export function SchoolDiscoveryPage() {
                     <RotateCcw className="h-3.5 w-3.5" />
                     Reset Filters
                   </button>
+                </div>
+
+                {/* Unified Search Bar: School Name, Area, District, or PIN Code */}
+                <div>
+                  <label htmlFor="rd-search" className="mb-1.5 block text-xs font-semibold text-foreground">
+                    Search by School Name, Area / District, or PIN Code
+                  </label>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <input
+                      id="rd-search"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="e.g., 600017, T. Nagar, Coimbatore, Vaigai, Bengaluru..."
+                      className="min-h-[44px] w-full rounded-xl border border-border-strong bg-background pl-10 pr-4 text-sm text-foreground focus:border-secondary focus:outline-none"
+                    />
+                  </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -344,8 +373,11 @@ export function SchoolDiscoveryPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge tone="primary">
                             <MapPin className="h-3.5 w-3.5" />
-                            {prog.district}, {prog.state}
+                            {prog.area ? `${prog.area}, ` : ''}{prog.district}, {prog.state}
                           </Badge>
+                          {prog.samplePin && (
+                            <Badge tone="neutral">PIN {prog.samplePin}</Badge>
+                          )}
                           <Badge tone={prog.isAvailableDemo ? 'success' : 'neutral'}>
                             {prog.availabilityStatus}
                           </Badge>
@@ -383,11 +415,56 @@ export function SchoolDiscoveryPage() {
                         </div>
                       </div>
 
+                      {/* School-Specific Grade-Wise Fee Structure */}
+                      {prog.gradeFeesINR && (
+                        <div className="rounded-xl border border-border bg-surface p-3.5">
+                          <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-secondary">
+                            Grade-Wise Annual Fee Structure (INR)
+                          </p>
+                          <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
+                            {[
+                              { key: 'kindergarten', label: 'LKG–UKG' },
+                              { key: 'primary', label: 'Cls 1–5' },
+                              { key: 'middle', label: 'Cls 6–8' },
+                              { key: 'secondary', label: 'Cls 9–10' },
+                              { key: 'hsc', label: 'Cls 11–12' },
+                            ].map((band) => {
+                              const amt = prog.gradeFeesINR[band.key];
+                              const highlighted = selectedGradeBandKey === band.key;
+                              return (
+                                <div
+                                  key={band.key}
+                                  className={`rounded-lg border px-2.5 py-1.5 ${
+                                    highlighted
+                                      ? 'border-secondary bg-primary-soft'
+                                      : 'border-border bg-background'
+                                  }`}
+                                >
+                                  <span className="block text-[10px] font-semibold text-muted-foreground">
+                                    {band.label}
+                                  </span>
+                                  <span className="font-display font-bold text-foreground">
+                                    {amt ? formatINR(amt) : 'N/A'}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
                         <div className="text-sm">
-                          {prog.annualFeeFromINR ? (
+                          {selectedGradeBandKey && prog.gradeFeesINR?.[selectedGradeBandKey] ? (
                             <span>
-                              Demo Tuition from{' '}
+                              Fee for <strong>{grade}</strong>:{' '}
+                              <strong className="font-display text-primary">
+                                {formatINR(prog.gradeFeesINR[selectedGradeBandKey])}/yr
+                              </strong>
+                            </span>
+                          ) : prog.annualFeeFromINR ? (
+                            <span>
+                              Tuition from{' '}
                               <strong className="font-display text-primary">
                                 {formatINR(prog.annualFeeFromINR)}/yr
                               </strong>
@@ -404,13 +481,13 @@ export function SchoolDiscoveryPage() {
                             size="sm"
                             onClick={() => setSelectedProgram(prog)}
                           >
-                            Program Details
+                            School Details
                           </Button>
                           {prog.isAvailableDemo ? (
                             <Button
                               variant="accent"
                               size="sm"
-                              to={`/enroll?program=${encodeURIComponent(prog.title)}`}
+                              to={`/enroll?schoolId=${encodeURIComponent(prog.id)}&program=${encodeURIComponent(prog.title)}`}
                             >
                               Apply Now
                               <ArrowRight className="h-4 w-4" />
@@ -489,7 +566,7 @@ export function SchoolDiscoveryPage() {
                 variant="accent"
                 to={
                   selectedProgram.isAvailableDemo
-                    ? `/enroll?program=${encodeURIComponent(selectedProgram.title)}`
+                    ? `/enroll?schoolId=${encodeURIComponent(selectedProgram.id)}&program=${encodeURIComponent(selectedProgram.title)}`
                     : '/admissions/book-demo'
                 }
               >

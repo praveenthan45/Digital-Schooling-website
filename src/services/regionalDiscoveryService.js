@@ -10,6 +10,7 @@ export const regionalDiscoveryService = {
   },
 
   async searchPrograms({
+    query = '',
     state = 'All States',
     district = 'All Districts',
     pinCode = '',
@@ -20,10 +21,28 @@ export const regionalDiscoveryService = {
     programType = 'All Types',
   } = {}) {
     return mockRequest(() => {
+      const cleanQuery = query.trim().toLowerCase();
       const cleanPin = pinCode.trim();
       const pinPrefix = cleanPin.length >= 3 ? cleanPin.slice(0, 3) : '';
 
       return REGIONAL_PROGRAMS_DATA.filter((prog) => {
+        if (cleanQuery) {
+          const isNumericPin = /^\d{3,6}$/.test(cleanQuery);
+          const pinMatch = isNumericPin
+            ? prog.pinPrefixes.some((p) => cleanQuery.startsWith(p) || p.startsWith(cleanQuery.slice(0, 3))) ||
+              (prog.samplePin && prog.samplePin.startsWith(cleanQuery))
+            : false;
+
+          const textMatch =
+            prog.title.toLowerCase().includes(cleanQuery) ||
+            (prog.area && prog.area.toLowerCase().includes(cleanQuery)) ||
+            prog.district.toLowerCase().includes(cleanQuery) ||
+            prog.state.toLowerCase().includes(cleanQuery) ||
+            (prog.samplePin && prog.samplePin.includes(cleanQuery));
+
+          if (!pinMatch && !textMatch) return false;
+        }
+
         if (state !== 'All States' && prog.state !== state) return false;
         if (district !== 'All Districts' && prog.district !== district) return false;
         if (pinPrefix && !prog.pinPrefixes.some((p) => p.startsWith(pinPrefix))) return false;
@@ -37,6 +56,6 @@ export const regionalDiscoveryService = {
 
         return true;
       });
-    }, { delayMs: 160 });
+    }, { delayMs: 120 });
   },
 };

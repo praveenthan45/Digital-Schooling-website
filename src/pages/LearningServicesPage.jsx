@@ -21,6 +21,9 @@ import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroServicesJpg from '@/assets/images/hero-services-tutoring.jpg';
+import heroServicesWebp from '@/assets/images/hero-services-tutoring.webp';
 import { Modal } from '@/components/ui/Modal';
 import { cn } from '@/utils/cn';
 
@@ -69,24 +72,31 @@ export function LearningServicesPage() {
       <div className="py-12 sm:py-16">
         <Container className="space-y-16">
           {/* Header */}
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-              Holistic Learning Ecosystem
-            </p>
-            <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
-              Supplementary Educational Services & Student Enrichment
-            </h1>
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Explore all 21 academic support, STEM, Tamil arts, career guidance, wellness, and
-              summer learning modules—adapted for South Indian students and parents.
-            </p>
-            <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface p-3.5 text-xs text-muted-foreground">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-              <span>
-                Child-Safe Ecosystem: All clubs, workshops, and events are faculty-moderated. No
-                unmoderated student messaging or public exposure of children&apos;s personal details.
-              </span>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                Holistic Learning Ecosystem
+              </p>
+              <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
+                Supplementary Educational Services &amp; Student Enrichment
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Explore all 21 academic support, STEM, Tamil arts, career guidance, wellness, and
+                summer learning modules—adapted for South Indian students and parents.
+              </p>
+              <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface p-3.5 text-xs text-muted-foreground">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                <span>
+                  Child-Safe Ecosystem: All clubs, workshops, and events are faculty-moderated. No
+                  unmoderated student messaging or public exposure of children&apos;s personal details.
+                </span>
+              </div>
             </div>
+            <PageHeroMedia
+              webpSrc={heroServicesWebp}
+              fallbackSrc={heroServicesJpg}
+              alt="South Indian educator conducting a 1-on-1 online doubt-clearing session"
+            />
           </div>
 
           {/* Resource Filters */}

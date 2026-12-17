@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, CheckCircle2 } from 'lucide-react';
+import { Mail, Clock, CheckCircle2 } from 'lucide-react';
 import { brandConfig } from '@/config/brand.config';
 import { inquiryService } from '@/services/inquiryService';
 import { isValidEmail, isValidIndianPhone } from '@/utils/validators';
@@ -60,14 +60,6 @@ export function ContactPage() {
               </p>
 
               <div className="space-y-4 rounded-2xl border border-border bg-surface p-6 text-sm">
-                <p className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                  <span>{brandConfig.contact.headquarters}</span>
-                </p>
-                <p className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 shrink-0 text-accent" />
-                  <span>{brandConfig.contact.helpline} • WhatsApp: {brandConfig.contact.whatsapp}</span>
-                </p>
                 <p className="flex items-center gap-3">
                   <Mail className="h-5 w-5 shrink-0 text-accent" />
                   <span>{brandConfig.contact.email}</span>

@@ -14,8 +14,13 @@ import {
   admissionApplicationSchema,
   STEP_FIELDS,
 } from '@/utils/admissionSchemas';
-import { SOUTH_INDIA_STATES_META } from '@/mockData/regionalDiscovery';
+import {
+  SOUTH_INDIA_STATES_META,
+  REGIONAL_PROGRAMS_DATA,
+  getFeeBandKeyForGrade,
+} from '@/mockData/regionalDiscovery';
 import { HSC_STREAMS_CONFIG } from '@/mockData/academicDiscovery';
+import { formatINR } from '@/utils/formatters';
 import { admissionsService } from '@/services/admissionsService';
 import { ParentAccountStep } from '@/components/admissions/ParentAccountStep';
 import { Button } from '@/components/ui/Button';
@@ -54,7 +59,11 @@ function Label({ htmlFor, children, required = false }) {
   );
 }
 
-export function MultiStepApplicationWizard({ onTrackCreated }) {
+export function MultiStepApplicationWizard({ onTrackCreated, initialSchoolId = '' }) {
+  const availableSchools = REGIONAL_PROGRAMS_DATA.filter((s) => s.isAvailableDemo);
+  const defaultSchoolId =
+    availableSchools.find((s) => s.id === initialSchoolId)?.id || availableSchools[0]?.id || '';
+
   const [accountData, setAccountData] = useState(null);
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
@@ -91,6 +100,7 @@ export function MultiStepApplicationWizard({ onTrackCreated }) {
       lastGradeCompleted: 'Class 5',
       tcAvailable: 'Will Submit Before June',
       academicYear: '2026–27',
+      schoolId: defaultSchoolId,
       targetGrade: 'Class 6',
       targetCurriculum: 'TN State Board (Samacheer Kalvi)',
       hscStream: 'Group I: Bio-Mathematics',
@@ -107,6 +117,10 @@ export function MultiStepApplicationWizard({ onTrackCreated }) {
   const values = watch();
   const stateMeta =
     SOUTH_INDIA_STATES_META.find((s) => s.id === values.state) || SOUTH_INDIA_STATES_META[0];
+  const selectedSchool =
+    REGIONAL_PROGRAMS_DATA.find((s) => s.id === values.schoolId) || availableSchools[0];
+  const selectedSchoolFee =
+    selectedSchool?.gradeFeesINR?.[getFeeBandKeyForGrade(values.targetGrade)] || null;
   const isHigherSecondary =
     values.targetGrade === 'Class 11' || values.targetGrade === 'Class 12';
 
@@ -405,11 +419,41 @@ export function MultiStepApplicationWizard({ onTrackCreated }) {
           </div>
         )}
 
-        {/* STEP 5: Grade & Curriculum Selection */}
+        {/* STEP 5: School, Grade & Curriculum Selection */}
         {step === 5 && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-5">
             <div>
-              <Label htmlFor="w-ay" required>Academic Year</Label>
+              <Label htmlFor="w-school" required>Select School</Label>
+              <select id="w-school" {...register('schoolId')} className={inputClass}>
+                {availableSchools.map((sch) => (
+                  <option key={sch.id} value={sch.id}>
+                    {sch.title} ({sch.area}, {sch.district} – {sch.samplePin})
+                  </option>
+                ))}
+              </select>
+              <FieldError error={errors.schoolId} />
+            </div>
+
+            {selectedSchool && (
+              <div className="rounded-2xl border border-sky-200 bg-[#EAF6FF] p-4 text-xs">
+                <p className="font-display text-sm font-bold text-[#0F172A]">
+                  {selectedSchool.title}
+                </p>
+                <p className="mt-1 text-[#475569]">
+                  {selectedSchool.area}, {selectedSchool.district}, {selectedSchool.state} • PIN{' '}
+                  {selectedSchool.samplePin} • {selectedSchool.curriculum} ({selectedSchool.teachingLanguage})
+                </p>
+                {selectedSchoolFee && (
+                  <p className="mt-1.5 font-semibold text-[#194391]">
+                    Annual Tuition for {values.targetGrade}: {formatINR(selectedSchoolFee)}/year
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="w-ay" required>Academic Year</Label>
               <select id="w-ay" {...register('academicYear')} className={inputClass}>
                 <option value="2026–27">2026–27 (June – March)</option>
                 <option value="2027–28 (Preview)">2027–28 (Preview)</option>
@@ -455,6 +499,7 @@ export function MultiStepApplicationWizard({ onTrackCreated }) {
                 </select>
               </div>
             )}
+            </div>
           </div>
         )}
 
@@ -540,13 +585,18 @@ export function MultiStepApplicationWizard({ onTrackCreated }) {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-bold uppercase text-muted-foreground">Academic Selection</p>
+                <p className="text-xs font-bold uppercase text-muted-foreground">School &amp; Academic Selection</p>
                 <p className="font-semibold text-foreground">
-                  {values.targetGrade} • {values.targetCurriculum}
+                  {selectedSchool?.title}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Year: {values.academicYear} • Plan: {values.paymentPlan}
+                  {values.targetGrade} • {values.targetCurriculum} • Year: {values.academicYear} ({values.paymentPlan})
                 </p>
+                {selectedSchoolFee && (
+                  <p className="mt-0.5 text-xs font-bold text-primary">
+                    School Fee for {values.targetGrade}: {formatINR(selectedSchoolFee)}/yr
+                  </p>
+                )}
               </div>
             </div>
 

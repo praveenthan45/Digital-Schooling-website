@@ -191,6 +191,19 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
               </div>
             );
           })}
+
+          <Link
+            to="/schools"
+            onClick={() => setOpenMenuId(null)}
+            className={cn(
+              'inline-flex shrink-0 items-center whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium transition-colors 2xl:px-3 2xl:text-sm',
+              pathname === '/schools' || pathname === '/admissions/find-program'
+                ? 'bg-primary-soft text-primary font-semibold'
+                : 'text-foreground/85 hover:bg-muted hover:text-foreground'
+            )}
+          >
+            Find School
+          </Link>
         </nav>
 
         {/* Desktop Actions: Enroll Now, Apply Now */}
@@ -269,6 +282,15 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
                 </div>
               );
             })}
+
+            <Link
+              to="/schools"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[46px] w-full items-center justify-between rounded-xl border border-border bg-background px-4 py-2.5 text-left text-sm font-bold text-foreground hover:text-secondary"
+            >
+              <span>Find School</span>
+              <ArrowRight className="h-4 w-4 text-secondary" />
+            </Link>
 
             <div className="grid grid-cols-1 gap-2 pt-3 sm:grid-cols-3">
               <Button

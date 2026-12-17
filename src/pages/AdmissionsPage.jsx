@@ -16,6 +16,9 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/FormControls';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroAdmissionsJpg from '@/assets/images/hero-admissions-online.jpg';
+import heroAdmissionsWebp from '@/assets/images/hero-admissions-online.webp';
 import { ApplicationTrackingPanel } from '@/components/admissions/ApplicationTrackingPanel';
 import { AdmissionsSupportForms } from '@/components/admissions/AdmissionsSupportForms';
 
@@ -44,27 +47,34 @@ export function AdmissionsPage() {
       <div className="py-12 sm:py-16">
         <Container className="space-y-16">
           {/* Header */}
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-              Admissions 2026–27
-            </p>
-            <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
-              School Programs &amp; INR Fee Structure
-            </h1>
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Explore our South India school admissions roadmap, calculate INR tuition and
-              scholarships, and review required documents. Ready to apply to a school? Create or
-              sign in to a Parent/Guardian account first.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button variant="accent" to="/schools" className="rounded-full px-6">
-                Browse Schools &amp; Apply
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button variant="outline" to="/enroll" className="rounded-full px-6">
-                Create Parent Account
-              </Button>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                Admissions 2026–27
+              </p>
+              <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
+                School Programs &amp; INR Fee Structure
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Explore our South India school admissions roadmap, calculate INR tuition and
+                scholarships, and review required documents. Ready to apply to a school? Create or
+                sign in to a Parent/Guardian account first.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Button variant="accent" to="/schools" className="rounded-full px-6">
+                  Browse Schools &amp; Apply
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" to="/enroll" className="rounded-full px-6">
+                  Create Parent Account
+                </Button>
+              </div>
             </div>
+            <PageHeroMedia
+              webpSrc={heroAdmissionsWebp}
+              fallbackSrc={heroAdmissionsJpg}
+              alt="South Indian female teacher conducting a live online class with a digital whiteboard"
+            />
           </div>
 
           {/* 4-Step Overview */}

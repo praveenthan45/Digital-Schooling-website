@@ -10,6 +10,9 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/utils/cn';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroProgramsJpg from '@/assets/images/hero-science-boy.jpg';
+import heroProgramsWebp from '@/assets/images/hero-science-boy.webp';
 
 export function ProgramsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -26,11 +29,20 @@ export function ProgramsPage() {
       <Breadcrumbs items={[{ label: 'Academics', path: '/programs' }, { label: 'All Programs (LKG–12)' }]} />
       <div className="py-12 sm:py-16">
       <Container className="space-y-14">
-        <SectionHeader
-          eyebrow="Academic Programs"
-          title="Complete Digital Schooling: LKG, UKG & Classes 1–12"
-          subtitle="Select a grade band below to view Samacheer Kalvi subjects, Tamil-first teaching methodology, IST class timings, and annual INR tuition."
-        />
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeader
+              eyebrow="Academic Programs"
+              title="Complete Digital Schooling: LKG, UKG & Classes 1–12"
+              subtitle="Select a grade band below to view Samacheer Kalvi subjects, Tamil-first teaching methodology, IST class timings, and annual INR tuition."
+            />
+          </div>
+          <PageHeroMedia
+            webpSrc={heroProgramsWebp}
+            fallbackSrc={heroProgramsJpg}
+            alt="South Indian middle-school student listening to an online science lesson with headphones"
+          />
+        </div>
 
         {/* Interactive Grade Band Tabs */}
         <div

@@ -6,6 +6,9 @@ import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
 import { Modal } from '@/components/ui/Modal';
 import { cn } from '@/utils/cn';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroBlogJpg from '@/assets/images/hero-blog-reading.jpg';
+import heroBlogWebp from '@/assets/images/hero-blog-reading.webp';
 
 const BLOG_POSTS = [
   {
@@ -55,13 +58,24 @@ export function BlogPage() {
 
       <section className="py-12 sm:py-16">
         <Container className="space-y-10">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-              School Journal
-            </p>
-            <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              Insights on Tamil-First Learning & South Indian Education
-            </h1>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                School Journal
+              </p>
+              <h1 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl lg:text-5xl">
+                Insights on Tamil-First Learning &amp; South Indian Education
+              </h1>
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Practical articles for parents and students on Tamil pedagogy, board exam rhythm,
+                and healthy digital study habits.
+              </p>
+            </div>
+            <PageHeroMedia
+              webpSrc={heroBlogWebp}
+              fallbackSrc={heroBlogJpg}
+              alt="South Indian mother and daughter reading an educational article together on a laptop"
+            />
           </div>
 
           <div className="flex flex-wrap gap-2">

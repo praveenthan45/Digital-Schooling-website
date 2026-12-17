@@ -76,7 +76,8 @@ export const admissionApplicationSchema = z.object({
   lastGradeCompleted: z.string().min(1, 'Please select last completed grade.'),
   tcAvailable: z.enum(['Yes, Ready', 'Will Submit Before June', 'Not Applicable (LKG/UKG/Class 1)']),
 
-  // Step 5: Grade & Curriculum Selection
+  // Step 5: School, Grade & Curriculum Selection
+  schoolId: z.string().min(1, 'Please select a school.'),
   academicYear: z.string().min(1, 'Academic year is required.'),
   targetGrade: z.string().min(1, 'Target grade is required.'),
   targetCurriculum: z.string().min(1, 'Curriculum is required.'),
@@ -103,7 +104,7 @@ export const STEP_FIELDS = {
   2: ['guardianName', 'relationship', 'guardianPhone', 'guardianEmail', 'alternatePhone'],
   3: ['addressLine', 'state', 'district', 'pinCode'],
   4: ['previousSchool', 'previousBoard', 'lastGradeCompleted', 'tcAvailable'],
-  5: ['academicYear', 'targetGrade', 'targetCurriculum', 'hscStream', 'paymentPlan'],
+  5: ['schoolId', 'academicYear', 'targetGrade', 'targetCurriculum', 'hscStream', 'paymentPlan'],
   6: ['docBirthCert', 'docAddressProof', 'docPreviousMarks', 'docTransferCert'],
   7: ['consentAccuracy', 'consentTerms'],
 };

@@ -1,6 +1,17 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
-import { ArrowRight, Check, Quote } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  GraduationCap,
+  MapPin,
+  MonitorPlay,
+  ShieldCheck,
+  Star,
+  Users,
+  Video,
+} from 'lucide-react';
 import heroStudentImg from '@/assets/images/hero-student.jpg';
 import heroStudentWebp from '@/assets/images/hero-student.webp';
 import heroStudentAvif from '@/assets/images/hero-student.avif';
@@ -13,15 +24,13 @@ import { PictureImage } from '@/components/ui/PictureImage';
 import { brandConfig } from '@/config/brand.config';
 import { GRADE_BANDS } from '@/mockData/programs';
 import { FAQ_ITEMS } from '@/mockData/faqs';
-import { PLACEHOLDER_TESTIMONIALS } from '@/mockData/homeSections';
 import { SOUTH_INDIA_STATES_META } from '@/mockData/regionalDiscovery';
-import { formatINR } from '@/utils/formatters';
 
 import { Container } from '@/components/ui/Container';
-import { Button } from '@/components/ui/Button';
 import { Accordion } from '@/components/ui/Accordion';
+import { InteractiveLmsShowcase } from '@/components/home/InteractiveLmsShowcase';
+import { FamilyStoriesSpotlight } from '@/components/home/FamilyStoriesSpotlight';
 import {
-  RevealSection,
   StaggerGroup,
   StaggerItem,
 } from '@/components/ui/MotionPrimitives';
@@ -42,11 +51,69 @@ const STAGE_ROUTES = {
 
 const ALL_GRADES = ['LKG', 'UKG', ...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`)];
 
+const CORE_SERVICES = [
+  {
+    icon: Video,
+    title: 'Live Tamil-First Classes',
+    audience: 'For LKG – Class 12 Students',
+    desc: 'Interactive morning IST cohorts led by TN TET & B.Ed. certified faculty using Tamil Nadu Samacheer Kalvi textbooks.',
+  },
+  {
+    icon: Users,
+    title: 'Doubt Clinics & Mentoring',
+    audience: 'For Developing & Board Learners',
+    desc: 'Afternoon guided practice, small-group Tamil doubt clarification, and 1-on-1 academic check-ins before term exams.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Parent Progress & Safety',
+    audience: 'For Parents & Learning Partners',
+    desc: 'Verified classrooms, 20-20-20 eye-care breaks, weekly attendance summaries, and transparent INR fee tracking.',
+  },
+];
+
+const FEATURE_PILLS = [
+  {
+    id: 'personalized',
+    title: 'Personalized Learning',
+    icon: Star,
+    badgeBg: 'bg-amber-400 text-[#0F172A]',
+    to: '/how-it-works/personalized-learning',
+    detail: 'Chapter-level Tamil revision clips and tailored practice keep every learner on track.',
+  },
+  {
+    id: 'pace',
+    title: 'Your Space, Your Pace',
+    icon: MapPin,
+    badgeBg: 'bg-[#2563EB] text-white',
+    to: '/about/why-choose-us',
+    detail: 'Learn calmly from home with zero bus commute and low-bandwidth 4G compatibility.',
+  },
+  {
+    id: 'live',
+    title: 'Scheduled Live Classes',
+    icon: MonitorPlay,
+    badgeBg: 'bg-sky-500 text-white',
+    to: '/how-it-works/online-classroom',
+    detail: 'Predictable morning IST cohorts with TN TET & B.Ed. certified faculty.',
+  },
+  {
+    id: 'board',
+    title: 'SSLC & HSC Readiness',
+    icon: GraduationCap,
+    badgeBg: 'bg-primary text-white',
+    to: '/academics/curriculum',
+    detail: 'Samacheer Kalvi quarterly, half-yearly, and board mock test preparation.',
+  },
+];
+
 export function HomePage() {
   const navigate = useNavigate();
   const { openCounselling } = useOutletContext();
   const [selectedGrade, setSelectedGrade] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
+  const [activePillId, setActivePillId] = useState('personalized');
+  const activePill = FEATURE_PILLS.find((p) => p.id === activePillId) || FEATURE_PILLS[0];
 
   const handleHeroFind = (e) => {
     e.preventDefault();
@@ -58,17 +125,15 @@ export function HomePage() {
 
   return (
     <div className="bg-background text-foreground">
-      {/* 1. K12-Inspired Rounded Primary-Blue Hero Banner */}
+      {/* 1. Simple Hero Banner: What We Do (1 Sentence) + Image + Program Finder */}
       <section className="bg-[#EAF5FF] py-6 sm:py-10">
         <Container>
           <div className="relative overflow-hidden rounded-[28px] bg-primary px-6 py-10 text-white shadow-[var(--shadow-lg)] sm:rounded-[36px] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
-            {/* Subtle geometric diagonal accent */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#2453A8]/60"
             />
 
-            {/* Floating "Let's talk" pill (top-right on desktop) */}
             <button
               type="button"
               onClick={openCounselling}
@@ -83,10 +148,9 @@ export function HomePage() {
             </button>
 
             <div className="relative grid items-center gap-10 lg:grid-cols-12">
-              {/* Left Column: Headline, Copy, Aligned Inline Finder & Trust Checks */}
               <div className="space-y-6 lg:col-span-7">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-200">
-                  TAMIL-FIRST DIGITAL SCHOOL AT HOME • LKG TO CLASS 12
+                  TAMIL-FIRST DIGITAL SCHOOL • LKG TO CLASS 12
                 </p>
 
                 <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
@@ -94,13 +158,10 @@ export function HomePage() {
                 </h1>
 
                 <p className="max-w-xl text-base leading-relaxed text-sky-100 sm:text-lg">
-                  With full-time Tamil Nadu Samacheer Kalvi online schooling and{' '}
-                  <strong className="text-white">expert Tamil-medium instruction</strong>,{' '}
-                  {brandConfig.name} gives South Indian students a calm, structured learning
-                  experience from home.
+                  {brandConfig.name} delivers live, Tamil-medium Samacheer Kalvi schooling from home
+                  for South Indian students from LKG through Class 12.
                 </p>
 
-                {/* Aligned 3-Control Inline Finder Bar */}
                 <form
                   onSubmit={handleHeroFind}
                   className="grid max-w-2xl grid-cols-1 gap-3 pt-1 sm:grid-cols-12"
@@ -155,7 +216,6 @@ export function HomePage() {
                   </div>
                 </form>
 
-                {/* Aligned Checkmarks */}
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm font-medium text-sky-100">
                   <span className="inline-flex items-center gap-2">
                     <Check className="h-4 w-4 text-sky-300" aria-hidden="true" />
@@ -167,12 +227,11 @@ export function HomePage() {
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <Check className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                    From {formatINR(24000)}/year
+                    Small Live Cohorts
                   </span>
                 </div>
               </div>
 
-              {/* Right Column: Double-Circle Masked Student & Parent Photography */}
               <div className="relative mx-auto flex w-full max-w-[440px] items-center justify-center py-4 lg:col-span-5">
                 <div className="relative flex items-center justify-center">
                   <div className="h-40 w-40 overflow-hidden rounded-full border-4 border-white/80 bg-sky-900 shadow-xl sm:h-56 sm:w-56 lg:h-60 lg:w-60">
@@ -206,29 +265,55 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 2. Academic Stages (Kindergarten to Higher Secondary) */}
+      {/* 2. What Services We Offer & Who We Serve (LKG–Class 12) */}
       <section id="programs" className="border-b border-border bg-surface py-16 sm:py-20">
-        <Container className="space-y-10">
+        <Container className="space-y-12">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
               <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                Academic Programs
+                Our Services &amp; Who We Serve
               </p>
               <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-                Kindergarten Through Higher Secondary
+                Complete Digital Schooling for South Indian Families
               </h2>
               <p className="text-base text-muted-foreground">
-                Structured Tamil Nadu State Board pathways from LKG to Class 12.
+                Structured Tamil Nadu State Board (Samacheer Kalvi) schooling and academic support
+                for students from LKG to Class 12 and their parents.
               </p>
             </div>
             <Link
-              to="/programs"
+              to="/services"
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-secondary hover:underline"
             >
-              Compare all grade bands <ArrowRight className="h-4 w-4" />
+              Explore all services <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
+          {/* What Services We Provide */}
+          <div className="grid gap-6 lg:grid-cols-3">
+            {CORE_SERVICES.map((srv) => {
+              const Icon = srv.icon;
+              return (
+                <div
+                  key={srv.title}
+                  className="space-y-3 rounded-2xl border border-border bg-background p-6"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-secondary">
+                      {srv.audience}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-foreground">{srv.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{srv.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Who We Serve: Grade Stages */}
           <StaggerGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {GRADE_BANDS.map((band) => (
               <StaggerItem
@@ -242,18 +327,18 @@ export function HomePage() {
                   <h3 className="font-display text-lg font-bold text-foreground">{band.title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">{band.summary}</p>
                 </div>
-                <div className="mt-6 space-y-3 border-t border-border pt-4">
-                  <div className="flex items-baseline justify-between text-xs">
-                    <span className="text-muted-foreground">Tuition</span>
-                    <span className="font-display text-sm font-bold text-foreground">
-                      {formatINR(band.annualFeeINR)}/yr
-                    </span>
-                  </div>
+                <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4">
                   <Link
                     to={STAGE_ROUTES[band.id] || `/programs?band=${band.id}`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-secondary"
                   >
                     Explore stage <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    to="/admissions/fees"
+                    className="text-xs font-semibold text-secondary hover:underline"
+                  >
+                    View fees
                   </Link>
                 </div>
               </StaggerItem>
@@ -262,69 +347,65 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 3. How Online Schooling Works */}
+      {/* 3. Interactive "Online Learning That Helps Students Succeed" + 4 Feature Pills */}
       <section className="border-b border-border bg-background py-16 sm:py-20">
-        <Container className="space-y-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                How It Works
-              </p>
-              <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-                Three Predictable Pillars Every School Day
-              </h2>
-            </div>
-            <Link
-              to="/how-it-works/online-classroom"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-secondary hover:underline"
-            >
-              See daily IST schedule <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+        <Container className="space-y-12">
+          <InteractiveLmsShowcase />
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-surface p-7 space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                01 • Morning Live Classes (IST)
-              </p>
-              <h3 className="font-display text-xl font-bold text-foreground">
-                Expert Tamil Instruction
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Students join small live cohorts with certified educators, digital whiteboards, and
-                real-time concept checks in Tamil.
-              </p>
+          {/* 4 Interactive Feature Pills */}
+          <div className="space-y-4 pt-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {FEATURE_PILLS.map((pill) => {
+                const Icon = pill.icon;
+                const selected = activePillId === pill.id;
+                return (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    onClick={() => setActivePillId(pill.id)}
+                    className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all ${
+                      selected
+                        ? 'border-secondary bg-white shadow-md ring-2 ring-secondary/15'
+                        : 'border-border bg-[#F4F7FB] hover:bg-white'
+                    }`}
+                  >
+                    <span
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${pill.badgeBg}`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-display text-sm font-bold leading-snug text-foreground">
+                      {pill.title}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            <div className="rounded-2xl border border-border bg-surface p-7 space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                02 • Afternoon Guided Practice
+
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-[#F4F7FB] px-5 py-3.5 text-sm">
+              <p className="text-foreground">
+                <strong>{activePill.title}:</strong> {activePill.detail}
               </p>
-              <h3 className="font-display text-xl font-bold text-foreground">
-                Samacheer Kalvi Mastery
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Structured workbook exercises, virtual science labs, and moderated evening doubt
-                clinics reinforce every chapter.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border bg-surface p-7 space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                03 • Parent &amp; Mentor Connect
-              </p>
-              <h3 className="font-display text-xl font-bold text-foreground">
-                Transparent Progress
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Attendance, assignments, and Term I–III progress stay visible in the parent portal
-                with regular PTM check-ins.
-              </p>
+              <Link
+                to={activePill.to}
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-secondary hover:underline"
+              >
+                Learn more <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 4. K12-Style South India Interactive Map */}
-      <section className="border-b border-border bg-surface py-14 sm:py-20">
+      {/* 4. Interactive Family Stories Spotlight */}
+      <section className="border-b border-border bg-surface py-16 sm:py-20">
+        <Container>
+          <FamilyStoriesSpotlight />
+        </Container>
+      </section>
+
+      {/* 5. South India Interactive Map */}
+      <section className="border-b border-border bg-background py-14 sm:py-20">
         <Container>
           <Suspense fallback={<div className="h-96 rounded-3xl bg-muted/40" />}>
             <SouthIndiaMapSection />
@@ -332,47 +413,13 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Placeholder Family Stories & Top 4 FAQs */}
-      <section className="border-b border-border bg-surface py-16 sm:py-20">
-        <Container className="space-y-16">
-          <RevealSection className="space-y-8">
+      {/* 6. Soft-Rounded FAQ Card */}
+      <section className="bg-surface py-14 sm:py-20">
+        <Container>
+          <div className="mx-auto max-w-5xl space-y-6 rounded-3xl bg-[#F4F7FB] p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                  Family Voices • Illustrative Placeholder Content
-                </p>
-                <h2 className="font-display text-3xl font-bold text-foreground">
-                  What Families Value Most
-                </h2>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Sample placeholder quotes pending live cohort stories.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {PLACEHOLDER_TESTIMONIALS.map((t) => (
-                <div
-                  key={t.id}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-background p-6 space-y-4"
-                >
-                  <div className="space-y-3">
-                    <Quote className="h-5 w-5 text-secondary" />
-                    <p className="text-sm leading-relaxed text-foreground">“{t.quote}”</p>
-                  </div>
-                  <div className="border-t border-border pt-3">
-                    <p className="font-display text-sm font-bold text-foreground">{t.name}</p>
-                    <p className="text-xs text-muted-foreground">{t.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </RevealSection>
-
-          <div className="mx-auto max-w-4xl space-y-6">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-                Frequently Asked Questions
+              <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                What Parents Want to Know About Online School
               </h2>
               <Link
                 to="/faqs"
@@ -386,33 +433,81 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Final Admission Call-to-Action */}
-      <section className="bg-primary py-16 text-on-primary sm:py-20">
+      {/* 7. Two-Card "We're Here to Help" & "Take the Next Step" Strip */}
+      <section className="bg-[#EAF5FF] py-14 sm:py-16">
         <Container>
-          <div className="mx-auto max-w-3xl space-y-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
-              Academic Year {brandConfig.academicYear} • LKG – Class 12
-            </p>
-            <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
-              Start Your Child’s Tamil-First Digital Schooling Journey
-            </h2>
-            <p className="text-base text-slate-200">
-              Speak with an academic counsellor in Tamil or English, estimate INR tuition, or
-              submit your 2026–27 application online.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 pt-2">
-              <Button variant="accent" size="lg" to="/admissions/apply" className="rounded-full px-7 whitespace-nowrap">
-                Apply for 2026–27
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                to="/enroll"
-                className="rounded-full border-white/30 bg-white/10 px-7 text-white whitespace-nowrap hover:bg-white/20"
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Card 1: We're Here to Help */}
+            <div className="flex items-center justify-between gap-6 rounded-3xl bg-white p-7 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.08)] sm:p-8">
+              <div className="space-y-3">
+                <h2 className="font-display text-2xl font-extrabold text-foreground">
+                  We&apos;re Here to Help
+                </h2>
+                <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                  Have questions about Tamil-first classes or grade placement? Our Chennai support
+                  team is ready to help.
+                </p>
+                <Link
+                  to="/about/contact"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#2563EB] hover:underline"
+                >
+                  Contact Us <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <svg
+                viewBox="0 0 80 72"
+                aria-hidden="true"
+                className="hidden h-20 w-20 shrink-0 sm:block"
               >
-                Enroll Now
-              </Button>
+                <path
+                  d="M8 10 h44 v32 H26 l-12 10 v-10 H8 z"
+                  fill="#0B3BD6"
+                  rx="4"
+                />
+                <path
+                  d="M28 24 h44 v32 H58 v10 l-12 -10 H28 z"
+                  fill="#60C5FF"
+                />
+              </svg>
+            </div>
+
+            {/* Card 2: Take the Next Step */}
+            <div className="flex items-center justify-between gap-6 rounded-3xl bg-white p-7 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.08)] sm:p-8">
+              <div className="space-y-3">
+                <h2 className="font-display text-2xl font-extrabold text-foreground">
+                  Take the Next Step
+                </h2>
+                <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                  Ready to sign up? Create a Parent/Guardian account and welcome your family to{' '}
+                  {brandConfig.name}.
+                </p>
+                <Link
+                  to="/enroll"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#2563EB] hover:underline"
+                >
+                  Enroll Now <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <svg
+                viewBox="0 0 76 80"
+                aria-hidden="true"
+                className="hidden h-20 w-20 shrink-0 sm:block"
+              >
+                <path
+                  d="M14 8 h34 l14 14 v48 H14 z"
+                  fill="#86EFAC"
+                />
+                <circle cx="52" cy="54" r="16" fill="#FFFFFF" />
+                <circle cx="52" cy="54" r="13" fill="#16A34A" />
+                <path
+                  d="M46 54 l4 4 l8 -8"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
           </div>
         </Container>

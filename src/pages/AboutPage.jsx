@@ -4,6 +4,9 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { PageHeroMedia } from '@/components/ui/PageHeroMedia';
+import heroAboutStageJpg from '@/assets/images/hero-grade-stage.jpg';
+import heroAboutStageWebp from '@/assets/images/hero-grade-stage.webp';
 
 export function AboutPage() {
   return (
@@ -11,11 +14,20 @@ export function AboutPage() {
       <Breadcrumbs items={[{ label: 'About Us' }, { label: 'About the School' }]} />
       <div className="py-12 sm:py-16">
       <Container className="space-y-12">
-        <SectionHeader
-          eyebrow="About Us"
-          title={`Reimagining Schooling Across South India — ${brandConfig.name}`}
-          subtitle="We combine the structure of a full-time school with the warmth of Tamil-first teaching, empowering students from LKG to Class 12 across all 38 districts of Tamil Nadu and beyond."
-        />
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeader
+              eyebrow="About Us"
+              title={`Reimagining Schooling Across South India — ${brandConfig.name}`}
+              subtitle="We combine the structure of a full-time school with the warmth of Tamil-first teaching, empowering students from LKG to Class 12 across all 38 districts of Tamil Nadu and beyond."
+            />
+          </div>
+          <PageHeroMedia
+            webpSrc={heroAboutStageWebp}
+            fallbackSrc={heroAboutStageJpg}
+            alt="Happy South Indian primary student raising her hand during an interactive online class"
+          />
+        </div>
 
         <div className="grid gap-6 md:grid-cols-3">
           <Card className="space-y-2">

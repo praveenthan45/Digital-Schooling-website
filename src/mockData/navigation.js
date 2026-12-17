@@ -48,8 +48,6 @@ export const PRIMARY_NAV = [
           { label: 'Subjects', path: '/academics/subjects', desc: 'Complete LKG–12 subject progression' },
           { label: 'Sample Lessons', path: '/academics/sample-lessons', desc: 'Interactive Tamil + English lesson previews' },
           { label: 'STEM Education', path: '/academics/stem', desc: 'Virtual labs, robotics & Olympiad math' },
-          { label: 'Special Learning Support', path: '/academics/special-learning', desc: 'Inclusive SEN & IEP accommodations' },
-          { label: 'Advanced Learning', path: '/academics/advanced-learning', desc: 'NEET, JEE, CUET & honours tracks' },
         ],
       },
     ],
@@ -80,32 +78,6 @@ export const PRIMARY_NAV = [
     ],
   },
   {
-    id: 'student-life',
-    label: 'Student Life',
-    basePath: '/student-life',
-    introTitle: 'Community & Growth',
-    introDesc: 'Live Tamil Mandram, STEM clubs, cultural fests, and career mentoring.',
-    columns: [
-      {
-        heading: 'Culture & Activities',
-        items: [
-          { label: 'Student Experience', path: '/student-life', desc: 'Life beyond textbooks in IST afternoon slots' },
-          { label: 'Clubs', path: '/student-life/clubs', desc: 'Muthamizh Mandram, Coding & Carnatic Arts' },
-          { label: 'Competitions', path: '/student-life/competitions', desc: 'Science Olympiads, Pattimandram & hackathons' },
-          { label: 'Events', path: '/student-life/events', desc: 'Pongal Vizha, Science Expo & Annual Day' },
-        ],
-      },
-      {
-        heading: 'Wellbeing & Future',
-        items: [
-          { label: 'Sports and Wellness', path: '/student-life/sports-wellness', desc: 'Yoga, eye-care breaks & physical fitness' },
-          { label: 'Career Guidance', path: '/student-life/career-guidance', desc: 'TNEA, NEET, CA & CUET counselling' },
-          { label: 'Student Community', path: '/student-life/community', desc: 'Peer study groups & house system' },
-        ],
-      },
-    ],
-  },
-  {
     id: 'admissions',
     label: 'Admissions',
     basePath: '/admissions',
@@ -116,18 +88,15 @@ export const PRIMARY_NAV = [
         heading: 'Explore & Check',
         items: [
           { label: 'Find a Program', path: '/admissions/find-program', desc: 'Search by South Indian district or PIN code' },
-          { label: 'Admission Process', path: '/admissions', desc: '4-step onboarding from inquiry to kit dispatch' },
           { label: 'Eligibility', path: '/admissions/eligibility', desc: 'TN age norms for LKG–Class 12' },
-          { label: 'Fees', path: '/admissions/fees', desc: 'INR fee schedule, term plans & scholarships' },
         ],
       },
       {
         heading: 'Documents & Action',
         items: [
           { label: 'Transfer Students', path: '/admissions/transfer-students', desc: 'Smooth TC & Tamil Nadu EMIS transfers' },
-          { label: 'Admission Checklist', path: '/admissions/checklist', desc: 'Birth certificate, Aadhaar & marks card' },
+          { label: 'Admission Checklist', path: '/admissions/checklist', desc: 'INR fee schedule, documents & timeline' },
           { label: 'Book a Demo', path: '/admissions/book-demo', desc: 'Live Tamil/English walkthrough & sample class' },
-          { label: 'Apply Now', path: '/admissions/apply', desc: 'Submit your 2026–27 seat application' },
         ],
       },
     ],
