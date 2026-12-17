@@ -143,11 +143,19 @@ export const SOUTH_INDIA_REGIONS = [
     istNote: '09:00 AM – 03:30 PM IST live blocks',
   },
   {
-    id: 'ap_ts',
-    name: 'Andhra Pradesh & Telangana',
-    hubs: 'Tirupati, Chittoor, Hyderabad',
+    id: 'ap',
+    name: 'Andhra Pradesh (Tirupati, Chittoor & Coastal Belt)',
+    hubs: 'Tirupati, Chittoor, Nellore, Vijayawada, Visakhapatnam',
     coverage: 'Full-Time Live Online Campus',
     curriculumNote: 'Accessible anywhere with 4G connectivity and recorded revision library.',
+    istNote: '09:00 AM – 03:30 PM IST live blocks',
+  },
+  {
+    id: 'ts',
+    name: 'Telangana (Hyderabad & Secunderabad)',
+    hubs: 'Hyderabad, Secunderabad, Warangal',
+    coverage: 'Full-Time Live Online Campus',
+    curriculumNote: 'Seamless Tamil-first Samacheer Kalvi continuity for families across Telangana.',
     istNote: '09:00 AM – 03:30 PM IST live blocks',
   },
 ];

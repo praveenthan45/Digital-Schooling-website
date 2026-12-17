@@ -633,9 +633,28 @@ export function MultiStepApplicationWizard({ onTrackCreated, initialSchoolId = '
               Reference ID: {confirmation.applicationId}
             </h3>
             <p className="mx-auto max-w-lg text-sm text-muted-foreground">
-              Submitted on <strong>{confirmation.submittedAtIST}</strong>. Save this fictional
-              Reference ID to test the <strong>Application Tracking</strong> timeline below.
+              Submitted on <strong>{confirmation.submittedAtIST}</strong> for{' '}
+              <strong>{selectedSchool?.title}</strong>. Save this Reference ID to track your
+              application.
             </p>
+            <div className="mx-auto max-w-lg rounded-2xl border border-sky-200 bg-[#EAF6FF] p-4 text-left text-xs text-[#0F172A] space-y-1.5">
+              <p className="font-display text-sm font-bold text-[#194391]">
+                Student Portal Credentials Dispatch (Simulated)
+              </p>
+              <p>
+                Once the school verifies your application, Student Login credentials (Username
+                &amp; Password) will be sent to the Parent&apos;s registered email:{' '}
+                <strong>{values.guardianEmail}</strong>
+              </p>
+              <p className="pt-1 text-[#475569]">
+                Preview Student Username:{' '}
+                <code className="rounded bg-white px-1.5 py-0.5 font-mono font-bold text-[#194391]">
+                  {(values.studentFirstName || 'student').toLowerCase().replace(/[^a-z0-9]/g, '')}.
+                  {confirmation.applicationId.slice(-4).toLowerCase()}
+                </code>{' '}
+                • Temporary password delivered via school email (demo simulation only).
+              </p>
+            </div>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               {onTrackCreated && (
                 <Button

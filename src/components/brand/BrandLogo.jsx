@@ -10,22 +10,22 @@ export function BrandLogo({ showSubtext = true, compact = false, inverse = false
   const pngSrc = inverse ? brandLogoInversePng : brandLogoPng;
 
   return (
-    <div className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
+    <div className="inline-flex flex-col items-center gap-0.5 text-center select-none">
       <picture className="shrink-0">
         <source srcSet={webpSrc} type="image/webp" />
         <img
           src={pngSrc}
           alt={`${brandConfig.name} Logo`}
-          width="64"
-          height="44"
+          width="56"
+          height="38"
           decoding="async"
-          className="h-10 w-auto object-contain sm:h-11"
+          className="h-8 w-auto object-contain sm:h-9"
         />
       </picture>
-      <div className="flex flex-col leading-tight">
+      <div className="flex flex-col items-center leading-tight">
         <span
           className={cn(
-            'font-display text-base font-bold tracking-tight sm:text-lg',
+            'font-display text-xs font-bold tracking-tight sm:text-[13px]',
             inverse ? 'text-white' : 'text-foreground'
           )}
         >

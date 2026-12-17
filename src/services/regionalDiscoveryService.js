@@ -44,7 +44,17 @@ export const regionalDiscoveryService = {
         }
 
         if (state !== 'All States' && prog.state !== state) return false;
-        if (district !== 'All Districts' && prog.district !== district) return false;
+        if (district !== 'All Districts') {
+          const stateMeta = SOUTH_INDIA_STATES_META.find((s) => s.id === prog.state);
+          const districtInState = stateMeta?.districts?.includes(district);
+          const exactMatch =
+            prog.district === district ||
+            (district.startsWith(prog.district) && districtInState);
+          // For online programs in the same state, keep them available when filtering any district in that state
+          if (!exactMatch && !(prog.isAvailableDemo && districtInState)) {
+            if (!districtInState) return false;
+          }
+        }
         if (pinPrefix && !prog.pinPrefixes.some((p) => p.startsWith(pinPrefix))) return false;
         if (grade !== 'All Grades' && !prog.gradesEligible.includes(grade)) return false;
         if (curriculum !== 'All Curricula' && prog.curriculum !== curriculum) return false;

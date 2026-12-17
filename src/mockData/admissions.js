@@ -59,11 +59,11 @@ export const INDIAN_DOCUMENT_CHECKLIST = [
 ];
 
 export const FEE_SCHEDULE_INR = [
-  { bandId: 'foundation', label: 'Foundation (LKG & UKG)', annualFee: 24000, termFee: 8500, kitFee: 2500 },
-  { bandId: 'primary', label: 'Primary (Classes 1 – 5)', annualFee: 32000, termFee: 11200, kitFee: 3000 },
-  { bandId: 'middle', label: 'Middle (Classes 6 – 8)', annualFee: 38000, termFee: 13200, kitFee: 3500 },
-  { bandId: 'sslc', label: 'High School / SSLC (Classes 9 – 10)', annualFee: 44000, termFee: 15200, kitFee: 4000 },
-  { bandId: 'hsc', label: 'Higher Secondary / HSC (Classes 11 – 12)', annualFee: 52000, termFee: 18000, kitFee: 4500 },
+  { bandId: 'foundation', label: 'Foundation (LKG & UKG)', annualFee: 14000, termFee: 5000, kitFee: 1500 },
+  { bandId: 'primary', label: 'Primary (Classes 1 – 5)', annualFee: 18000, termFee: 6400, kitFee: 1800 },
+  { bandId: 'middle', label: 'Middle (Classes 6 – 8)', annualFee: 22000, termFee: 7800, kitFee: 2200 },
+  { bandId: 'sslc', label: 'High School / SSLC (Classes 9 – 10)', annualFee: 26000, termFee: 9200, kitFee: 2500 },
+  { bandId: 'hsc', label: 'Higher Secondary / HSC (Classes 11 – 12)', annualFee: 32000, termFee: 11200, kitFee: 3000 },
 ];
 
 export const ACADEMIC_CALENDAR_IST = [

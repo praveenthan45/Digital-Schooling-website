@@ -6,7 +6,7 @@ export const GRADE_BANDS = [
     ageRange: '3.5 – 5.5 Years',
     teachingLanguage: 'Tamil (Primary) + Conversational English',
     board: 'TN SCERT Early Childhood Framework',
-    annualFeeINR: 24000,
+    annualFeeINR: 14000,
     istHours: '09:30 AM – 12:15 PM IST',
     summary:
       'Joyful, story-driven early learning in Tamil with phonics, number sense, rhymes, motor-skill kits delivered to your doorstep, and short interactive live circles.',
@@ -24,7 +24,7 @@ export const GRADE_BANDS = [
     ageRange: '6 – 10 Years',
     teachingLanguage: 'Tamil (Primary) + English',
     board: 'TN State Board (Samacheer Kalvi)',
-    annualFeeINR: 32000,
+    annualFeeINR: 18000,
     istHours: '09:00 AM – 01:30 PM IST',
     summary:
       'Strong conceptual foundations in Tamil, English, Mathematics, and EVS following Term I, II, and III Samacheer Kalvi textbooks with interactive digital labs.',
@@ -42,7 +42,7 @@ export const GRADE_BANDS = [
     ageRange: '11 – 13 Years',
     teachingLanguage: 'Tamil (Primary) + Bilingual STEM Terms',
     board: 'TN State Board (Samacheer Kalvi)',
-    annualFeeINR: 38000,
+    annualFeeINR: 22000,
     istHours: '09:00 AM – 02:45 PM IST',
     summary:
       'Structured transition into deeper Science, Algebra, Geometry, History, and Coding—explained clearly in Tamil while building bilingual English academic fluency.',
@@ -60,7 +60,7 @@ export const GRADE_BANDS = [
     ageRange: '14 – 15 Years',
     teachingLanguage: 'Tamil (Primary) + English Exam Terminology',
     board: 'TN State Board (SSLC Public Exam)',
-    annualFeeINR: 44000,
+    annualFeeINR: 26000,
     istHours: '08:45 AM – 03:30 PM IST',
     summary:
       'Focused preparation for the Class 10 Tamil Nadu SSLC Public Examination with blueprint-based test series, practical demonstrations, and 1:1 doubt clinics.',
@@ -78,7 +78,7 @@ export const GRADE_BANDS = [
     ageRange: '16 – 17 Years',
     teachingLanguage: 'Tamil (Concept Delivery) + English Academic Prep',
     board: 'TN State Board (HSC Public Exam)',
-    annualFeeINR: 52000,
+    annualFeeINR: 32000,
     istHours: '08:30 AM – 04:00 PM IST',
     summary:
       'Specialized Class 11 & 12 HSC streams designed for top State Board scores alongside integrated NEET, JEE, and CUET/CA foundation mentoring.',

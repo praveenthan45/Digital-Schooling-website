@@ -89,9 +89,9 @@ export function SouthIndiaInteractiveMap({ selectedState, onSelectState }) {
           const isHovered = hoveredId === reg.id;
           const isTN = reg.id === 'Tamil Nadu';
 
-          let fillClass = isTN ? 'fill-primary/25' : 'fill-slate-200';
-          if (isHovered) fillClass = isTN ? 'fill-primary/50' : 'fill-secondary/40';
-          if (isSelected) fillClass = isTN ? 'fill-primary' : 'fill-secondary';
+          let fillClass = 'fill-slate-200';
+          if (isHovered) fillClass = 'fill-secondary/40';
+          if (isSelected) fillClass = 'fill-secondary';
 
           return (
             <g key={reg.id}>

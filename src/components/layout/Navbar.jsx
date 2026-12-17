@@ -58,34 +58,10 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 w-full border-b border-border bg-surface/95 backdrop-blur-md"
+      className="sticky top-0 z-40 w-full border-b border-border bg-white/95 shadow-sm backdrop-blur-md"
     >
-      {/* 1. Clean Top Utility Bar (Search Top-Left, School Login Top-Right) */}
-      <div className="bg-primary text-on-primary">
-        <Container className="flex items-center justify-between gap-2 py-2 text-[11px] sm:gap-4 sm:text-xs">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            aria-label="Open site search"
-            className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-medium text-white transition-colors hover:bg-white/20 sm:gap-2 sm:px-3.5"
-          >
-            <Search className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-            <span className="truncate">Search programs, FAQs...</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenLogin}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold text-white hover:text-accent"
-          >
-            <UserCircle2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            <span>School Login</span>
-          </button>
-        </Container>
-      </div>
-
-      {/* 2. Primary Sticky Header with Accessible Mega Menus */}
-      <Container className="relative flex h-20 items-center justify-between gap-3">
+      {/* Primary Sticky Header with Accessible Mega Menus */}
+      <Container className="relative flex h-20 items-center justify-between gap-2 xl:gap-3">
         <Link
           to="/"
           onClick={() => setOpenMenuId(null)}
@@ -206,12 +182,40 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
           </Link>
         </nav>
 
-        {/* Desktop Actions: Enroll Now, Apply Now */}
-        <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap xl:flex">
-          <Button variant="outline" size="sm" to="/enroll" className="h-9 rounded-full px-4 text-xs whitespace-nowrap 2xl:h-10 2xl:px-5 2xl:text-sm">
+        {/* Desktop Actions: Search | School Login | Enroll Now | Apply Now */}
+        <div className="hidden shrink-0 items-center gap-2.5 whitespace-nowrap xl:flex 2xl:gap-3">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="Open site search"
+            title="Search programs, FAQs..."
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-primary transition-colors hover:bg-muted"
+          >
+            <Search className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+          <span aria-hidden="true" className="h-5 w-px bg-border" />
+          <button
+            type="button"
+            onClick={onOpenLogin}
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[13px] font-semibold text-primary transition-colors hover:bg-muted 2xl:text-sm"
+          >
+            <UserCircle2 className="h-[18px] w-[18px] shrink-0 text-primary" aria-hidden="true" />
+            <span>School Login</span>
+          </button>
+          <Button
+            variant="outline"
+            size="sm"
+            to="/enroll"
+            className="h-9 rounded-lg border-secondary/70 px-4 text-[13px] font-bold text-primary whitespace-nowrap hover:bg-primary-soft 2xl:h-10 2xl:px-5 2xl:text-sm"
+          >
             Enroll Now
           </Button>
-          <Button variant="accent" size="sm" to="/admissions/apply" className="h-9 rounded-full px-4 text-xs whitespace-nowrap 2xl:h-10 2xl:px-5 2xl:text-sm">
+          <Button
+            variant="accent"
+            size="sm"
+            to="/admissions/apply"
+            className="h-9 rounded-lg px-4 text-[13px] font-bold whitespace-nowrap 2xl:h-10 2xl:px-5 2xl:text-sm"
+          >
             Apply Now
             <ArrowRight className="h-3.5 w-3.5 2xl:h-4 2xl:w-4" />
           </Button>

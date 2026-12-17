@@ -19,6 +19,14 @@ import parentPartnerImg from '@/assets/images/parent-partner.jpg';
 import parentPartnerWebp from '@/assets/images/parent-partner.webp';
 import parentPartnerAvif from '@/assets/images/parent-partner.avif';
 import teacherKavithaImg from '@/assets/images/teacher-kavitha.jpg';
+import serviceLiveClassesImg from '@/assets/images/service-live-classes.jpg';
+import serviceDoubtMentoringImg from '@/assets/images/service-doubt-mentoring.jpg';
+import serviceParentSafetyImg from '@/assets/images/service-parent-safety.jpg';
+import stageFoundationImg from '@/assets/images/stage-foundation-abc.jpg';
+import stagePrimaryImg from '@/assets/images/stage-primary-books.jpg';
+import stageMiddleImg from '@/assets/images/stage-middle-globe.jpg';
+import stageSslcImg from '@/assets/images/stage-sslc-graduation.jpg';
+import stageHscImg from '@/assets/images/stage-hsc-science.jpg';
 import { PictureImage } from '@/components/ui/PictureImage';
 
 import { brandConfig } from '@/config/brand.config';
@@ -49,26 +57,79 @@ const STAGE_ROUTES = {
   hsc: '/academics/higher-secondary',
 };
 
+const STAGE_VISUALS = {
+  foundation: {
+    img: stageFoundationImg,
+    alt: 'Colorful ABC learning blocks for LKG and UKG',
+    badgeClass: 'bg-sky-50 text-sky-700 border border-sky-200/70',
+    tintClass: 'bg-sky-50/50',
+    shortDesc: 'Joyful, story-driven early learning in Tamil with phonics, numeracy, and motor skills.',
+  },
+  primary: {
+    img: stagePrimaryImg,
+    alt: 'Stacked textbooks and colored pencils for Primary School',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200/70',
+    tintClass: 'bg-emerald-50/50',
+    shortDesc: 'Strong conceptual foundations in Tamil, English, Maths, and EVS with interactive labs.',
+  },
+  middle: {
+    img: stageMiddleImg,
+    alt: 'Classroom globe and book for Middle School',
+    badgeClass: 'bg-amber-50 text-amber-700 border border-amber-200/70',
+    tintClass: 'bg-amber-50/50',
+    shortDesc: 'Structured Science, Algebra, History, and Coding taught in Tamil with English fluency.',
+  },
+  sslc: {
+    img: stageSslcImg,
+    alt: 'Graduation cap and scroll for SSLC High School',
+    badgeClass: 'bg-cyan-50 text-cyan-700 border border-cyan-200/70',
+    tintClass: 'bg-cyan-50/50',
+    shortDesc: 'Focused Class 10 SSLC Public Exam preparation with model tests and 1:1 doubt clinics.',
+  },
+  hsc: {
+    img: stageHscImg,
+    alt: 'Textbooks and atom model for Higher Secondary HSC',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200/70',
+    tintClass: 'bg-indigo-50/50',
+    shortDesc: 'Specialized Class 11 & 12 HSC streams with State Board mastery and NEET/JEE prep.',
+  },
+};
+
 const ALL_GRADES = ['LKG', 'UKG', ...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`)];
 
 const CORE_SERVICES = [
   {
     icon: Video,
     title: 'Live Tamil-First Classes',
-    audience: 'For LKG – Class 12 Students',
-    desc: 'Interactive morning IST cohorts led by TN TET & B.Ed. certified faculty using Tamil Nadu Samacheer Kalvi textbooks.',
+    desc: 'Interactive live classes led by TN TET & B.Ed. certified faculty using Tamil Nadu Samacheer Kalvi textbooks.',
+    to: '/how-it-works/online-classroom',
+    img: serviceLiveClassesImg,
+    imgAlt: 'South Indian student attending live online Tamil-first class on a laptop',
+    imgPosClass: 'object-[82%_22%]',
+    isIconIllustration: false,
+    accentWash: 'from-[#EAF5FF]/50 via-[#EAF2FF]/80 to-[#DCEBFF]',
   },
   {
     icon: Users,
     title: 'Doubt Clinics & Mentoring',
-    audience: 'For Developing & Board Learners',
-    desc: 'Afternoon guided practice, small-group Tamil doubt clarification, and 1-on-1 academic check-ins before term exams.',
+    desc: 'Attention-guided practice, small group Tamil doubt clarification, and 1-on-1 academic check-ins before term exams.',
+    to: '/services/doubt-clearing',
+    img: serviceDoubtMentoringImg,
+    imgAlt: 'South Indian educator guiding a student during a doubt-clearing session',
+    imgPosClass: 'object-[55%_20%]',
+    isIconIllustration: false,
+    accentWash: 'from-[#EFF4FF]/50 via-[#EAEFFF]/80 to-[#E0E7FF]',
   },
   {
     icon: ShieldCheck,
     title: 'Parent Progress & Safety',
-    audience: 'For Parents & Learning Partners',
-    desc: 'Verified classrooms, 20-20-20 eye-care breaks, weekly attendance summaries, and transparent INR fee tracking.',
+    desc: 'Verified classrooms, 20-20-20 care breaks, weekly attendance summaries, and transparent INR fee reports.',
+    to: '/about/student-safety',
+    img: serviceParentSafetyImg,
+    imgAlt: 'Verified digital classroom safety shield icon',
+    imgPosClass: 'object-center',
+    isIconIllustration: true,
+    accentWash: 'from-[#EAF5FF]/50 via-[#E6F4FE]/80 to-[#D7EEFD]',
   },
 ];
 
@@ -296,18 +357,56 @@ export function HomePage() {
               return (
                 <div
                   key={srv.title}
-                  className="space-y-3 rounded-2xl border border-border bg-background p-6"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-border/80 bg-white shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-[var(--shadow-md)] sm:min-h-[244px]"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-secondary">
-                      {srv.audience}
-                    </span>
+                  {/* Desktop: Full-bleed pure-white-left to pastel-wave-right banner */}
+                  <img
+                    src={srv.img}
+                    alt={srv.imgAlt}
+                    loading="lazy"
+                    className="pointer-events-none hidden h-full w-full object-cover object-right transition-transform duration-300 group-hover:scale-[1.02] sm:absolute sm:inset-0 sm:block"
+                  />
+                  {/* Subtle left-side white readability veil on desktop */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none hidden bg-gradient-to-r from-white via-white/95 to-transparent sm:absolute sm:inset-y-0 sm:left-0 sm:block sm:w-[62%]"
+                  />
+
+                  <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:w-[60%] sm:pr-2">
+                    <div className="space-y-2.5">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF2FF] text-secondary">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-display text-lg font-bold leading-snug text-primary">
+                        {srv.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+                        {srv.desc}
+                      </p>
+                    </div>
+
+                    <Link
+                      to={srv.to}
+                      className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#EAF2FF] px-4 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-secondary hover:text-white"
+                    >
+                      Learn More
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-foreground">{srv.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{srv.desc}</p>
+
+                  {/* Mobile: Clean bottom banner with white top fade */}
+                  <div className="relative h-44 w-full overflow-hidden sm:hidden">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-white to-transparent"
+                    />
+                    <img
+                      src={srv.img}
+                      alt={srv.imgAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-right"
+                    />
+                  </div>
                 </div>
               );
             })}
@@ -315,34 +414,60 @@ export function HomePage() {
 
           {/* Who We Serve: Grade Stages */}
           <StaggerGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {GRADE_BANDS.map((band) => (
-              <StaggerItem
-                key={band.id}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-background p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)]"
-              >
-                <div className="space-y-2.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                    {band.grades}
-                  </p>
-                  <h3 className="font-display text-lg font-bold text-foreground">{band.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{band.summary}</p>
-                </div>
-                <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4">
-                  <Link
-                    to={STAGE_ROUTES[band.id] || `/programs?band=${band.id}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-secondary"
-                  >
-                    Explore stage <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
-                    to="/admissions/fees"
-                    className="text-xs font-semibold text-secondary hover:underline"
-                  >
-                    View fees
-                  </Link>
-                </div>
-              </StaggerItem>
-            ))}
+            {GRADE_BANDS.map((band) => {
+              const visual = STAGE_VISUALS[band.id] || STAGE_VISUALS.foundation;
+              return (
+                <StaggerItem
+                  key={band.id}
+                  className="group flex flex-col justify-between rounded-[22px] border border-border/80 bg-white p-5 shadow-[var(--shadow-xs)] transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-[var(--shadow-md)]"
+                >
+                  <div>
+                    <span
+                      className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold tracking-wide ${visual.badgeClass}`}
+                    >
+                      {band.grades}
+                    </span>
+                    <h3 className="mt-3 font-display text-[16px] font-bold leading-snug text-primary">
+                      {band.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                      {visual.shortDesc}
+                    </p>
+                  </div>
+
+                  <div className="mt-5">
+                    <div
+                      className={`flex h-28 items-center justify-center rounded-2xl ${visual.tintClass} p-3`}
+                    >
+                      <img
+                        src={visual.img}
+                        alt={visual.alt}
+                        loading="lazy"
+                        className="h-24 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-border/70 pt-3.5 text-xs font-semibold">
+                      <Link
+                        to={STAGE_ROUTES[band.id] || `/programs?band=${band.id}`}
+                        className="inline-flex items-center gap-1 text-secondary hover:underline"
+                      >
+                        Explore stage <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <span className="text-border" aria-hidden="true">
+                        |
+                      </span>
+                      <Link
+                        to="/admissions/fees"
+                        className="text-primary/80 transition-colors hover:text-secondary hover:underline"
+                      >
+                        View fees
+                      </Link>
+                    </div>
+                  </div>
+                </StaggerItem>
+              );
+            })}
           </StaggerGroup>
         </Container>
       </section>

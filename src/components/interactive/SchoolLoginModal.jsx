@@ -116,7 +116,7 @@ export function SchoolLoginModal({ open, onClose }) {
                 type="button"
                 onClick={() => handleRoleChange(r.id)}
                 className={cn(
-                  'rounded-lg px-2 py-2 text-xs font-semibold transition-colors',
+                  'rounded-lg px-2 py-2 text-xs font-semibold transition-colors cursor-pointer',
                   role === r.id
                     ? 'bg-primary text-on-primary'
                     : 'text-muted-foreground hover:text-foreground'
@@ -216,11 +216,11 @@ export function SchoolLoginModal({ open, onClose }) {
               type="button"
               onClick={() => {
                 resetAndClose();
-                navigate('/admissions/apply');
+                navigate('/enroll');
               }}
-              className="font-semibold text-secondary hover:underline"
+              className="font-semibold text-secondary hover:underline cursor-pointer"
             >
-              New Family? Apply Now
+              Parent / Guardian? Enroll Now
             </button>
           </div>
         </form>
