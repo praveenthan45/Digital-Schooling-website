@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-primary text-slate-200">
       <Container className="py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand & Regional Contact */}
           <div className="space-y-5 lg:col-span-2">
             <BrandLogo showSubtext={false} inverse />
@@ -32,7 +32,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* 4 Navigation Columns */}
+          {/* 3 Navigation Columns */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="space-y-3.5">
               <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">

@@ -212,16 +212,18 @@ export function SchoolLoginModal({ open, onClose }) {
               <HelpCircle className="h-3.5 w-3.5" />
               Login Help & Tech Support
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                resetAndClose();
-                navigate('/enroll');
-              }}
-              className="font-semibold text-secondary hover:underline cursor-pointer"
-            >
-              Parent / Guardian? Enroll Now
-            </button>
+            {role === 'student' && (
+              <button
+                type="button"
+                onClick={() => {
+                  resetAndClose();
+                  navigate('/enroll');
+                }}
+                className="font-semibold text-secondary hover:underline cursor-pointer"
+              >
+                Parent / Guardian? Enroll Now
+              </button>
+            )}
           </div>
         </form>
       )}

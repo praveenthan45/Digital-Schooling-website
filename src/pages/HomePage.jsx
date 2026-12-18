@@ -27,6 +27,9 @@ import stagePrimaryImg from '@/assets/images/stage-primary-books.jpg';
 import stageMiddleImg from '@/assets/images/stage-middle-globe.jpg';
 import stageSslcImg from '@/assets/images/stage-sslc-graduation.jpg';
 import stageHscImg from '@/assets/images/stage-hsc-science.jpg';
+import cartoonReadingBoyImg from '@/assets/images/cartoon-reading-boy.jpg';
+import cartoonScienceGirlImg from '@/assets/images/cartoon-science-girl.jpg';
+import cartoonOwlBooksImg from '@/assets/images/cartoon-owl-books.jpg';
 import { PictureImage } from '@/components/ui/PictureImage';
 
 import { brandConfig } from '@/config/brand.config';
@@ -342,12 +345,20 @@ export function HomePage() {
                 for students from LKG to Class 12 and their parents.
               </p>
             </div>
-            <Link
-              to="/services"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-secondary hover:underline"
-            >
-              Explore all services <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex items-end gap-4">
+              <img
+                src={cartoonReadingBoyImg}
+                alt="Cartoon South Indian student reading a storybook"
+                loading="lazy"
+                className="hidden h-24 w-24 shrink-0 object-contain mix-blend-multiply md:block"
+              />
+              <Link
+                to="/services"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-secondary hover:underline"
+              >
+                Explore all services <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           {/* What Services We Provide */}
@@ -357,23 +368,10 @@ export function HomePage() {
               return (
                 <div
                   key={srv.title}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-border/80 bg-white shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-[var(--shadow-md)] sm:min-h-[244px]"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[22px] border border-border/80 bg-white shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary/30 hover:shadow-[var(--shadow-md)] sm:flex-row lg:flex-col xl:min-h-[248px] xl:flex-row"
                 >
-                  {/* Desktop: Full-bleed pure-white-left to pastel-wave-right banner */}
-                  <img
-                    src={srv.img}
-                    alt={srv.imgAlt}
-                    loading="lazy"
-                    className="pointer-events-none hidden h-full w-full object-cover object-right transition-transform duration-300 group-hover:scale-[1.02] sm:absolute sm:inset-0 sm:block"
-                  />
-                  {/* Subtle left-side white readability veil on desktop */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none hidden bg-gradient-to-r from-white via-white/95 to-transparent sm:absolute sm:inset-y-0 sm:left-0 sm:block sm:w-[62%]"
-                  />
-
-                  <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:w-[60%] sm:pr-2">
-                    <div className="space-y-2.5">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:w-[54%] sm:p-6 sm:pr-2 lg:w-full lg:p-5 xl:w-[52%] xl:p-6 xl:pr-2">
+                    <div className="space-y-2">
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF2FF] text-secondary">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
@@ -387,24 +385,28 @@ export function HomePage() {
 
                     <Link
                       to={srv.to}
-                      className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#EAF2FF] px-4 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-secondary hover:text-white"
+                      className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#EAF2FF] px-4 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-secondary hover:text-white"
                     >
                       Learn More
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
 
-                  {/* Mobile: Clean bottom banner with white top fade */}
-                  <div className="relative h-44 w-full overflow-hidden sm:hidden">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-white to-transparent"
-                    />
+                  {/* Visual container: separate flex column so text NEVER overlaps image */}
+                  <div className="relative flex h-48 w-full shrink-0 items-end justify-end overflow-hidden bg-white sm:h-auto sm:w-[46%] lg:h-48 lg:w-full xl:h-auto xl:w-[48%]">
                     <img
                       src={srv.img}
                       alt={srv.imgAlt}
                       loading="lazy"
-                      className="h-full w-full object-cover object-right"
+                      className="max-h-full w-auto max-w-full object-contain object-right-bottom transition-transform duration-300 group-hover:scale-[1.03]"
+                      style={{
+                        maskImage:
+                          'linear-gradient(to bottom, transparent 0%, black 12%, black 100%), linear-gradient(to right, transparent 0%, black 8%, black 100%)',
+                        maskComposite: 'intersect',
+                        WebkitMaskImage:
+                          'linear-gradient(to bottom, transparent 0%, black 12%, black 100%), linear-gradient(to right, transparent 0%, black 8%, black 100%)',
+                        WebkitMaskComposite: 'source-in',
+                      }}
                     />
                   </div>
                 </div>
@@ -508,9 +510,17 @@ export function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-[#F4F7FB] px-5 py-3.5 text-sm">
-              <p className="text-foreground">
-                <strong>{activePill.title}:</strong> {activePill.detail}
-              </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src={cartoonScienceGirlImg}
+                  alt="Cartoon South Indian schoolgirl holding a globe"
+                  loading="lazy"
+                  className="hidden h-14 w-14 shrink-0 object-contain mix-blend-multiply sm:block"
+                />
+                <p className="text-foreground">
+                  <strong>{activePill.title}:</strong> {activePill.detail}
+                </p>
+              </div>
               <Link
                 to={activePill.to}
                 className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-secondary hover:underline"
@@ -542,10 +552,18 @@ export function HomePage() {
       <section className="bg-surface py-14 sm:py-20">
         <Container>
           <div className="mx-auto max-w-5xl space-y-6 rounded-3xl bg-[#F4F7FB] p-6 sm:p-10">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
-                What Parents Want to Know About Online School
-              </h2>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-4">
+                <img
+                  src={cartoonOwlBooksImg}
+                  alt="Cartoon academic owl mascot on books"
+                  loading="lazy"
+                  className="hidden h-16 w-16 shrink-0 object-contain mix-blend-multiply sm:block"
+                />
+                <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                  What Parents Want to Know About Online School
+                </h2>
+              </div>
               <Link
                 to="/faqs"
                 className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-secondary hover:underline"
@@ -553,7 +571,7 @@ export function HomePage() {
                 View all FAQs <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <Accordion items={FAQ_ITEMS.slice(0, 4)} />
+            <Accordion items={FAQ_ITEMS.slice(0, 4)} defaultOpenFirst={false} />
           </div>
         </Container>
       </section>

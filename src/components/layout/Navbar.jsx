@@ -7,8 +7,12 @@ import {
   ArrowRight,
   Search,
   UserCircle2,
+  LogOut,
+  School,
+  LayoutDashboard,
 } from 'lucide-react';
 import { PRIMARY_NAV } from '@/mockData/navigation';
+import { useDemoAuth } from '@/context/DemoAuthContext';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
@@ -16,28 +20,37 @@ import { cn } from '@/utils/cn';
 
 export function Navbar({ onOpenSearch, onOpenLogin }) {
   const { pathname } = useLocation();
+  const { parentAccount, logoutParent } = useDemoAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
+  const [parentMenuOpen, setParentMenuOpen] = useState(false);
   const navRef = useRef(null);
 
-  // Close mega-menu on route change
+  const parentInitials = parentAccount
+    ? `${parentAccount.firstName?.[0] || ''}${parentAccount.lastName?.[0] || ''}`.toUpperCase() || 'PA'
+    : '';
+
+  // Close menus on route change
   useEffect(() => {
     setOpenMenuId(null);
+    setParentMenuOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
-  // Close mega-menu on Escape or outside click
+  // Close menus on Escape or outside click
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setOpenMenuId(null);
+        setParentMenuOpen(false);
         setMobileOpen(false);
       }
     };
     const onClickOutside = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setOpenMenuId(null);
+        setParentMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -202,14 +215,98 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
             <UserCircle2 className="h-[18px] w-[18px] shrink-0 text-primary" aria-hidden="true" />
             <span>School Login</span>
           </button>
-          <Button
-            variant="outline"
-            size="sm"
-            to="/enroll"
-            className="h-9 rounded-lg border-secondary/70 px-4 text-[13px] font-bold text-primary whitespace-nowrap hover:bg-primary-soft 2xl:h-10 2xl:px-5 2xl:text-sm"
-          >
-            Enroll Now
-          </Button>
+
+          {parentAccount ? (
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Open parent account menu"
+                aria-expanded={parentMenuOpen}
+                onClick={() => {
+                  setParentMenuOpen((prev) => !prev);
+                  setOpenMenuId(null);
+                }}
+                className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-secondary/60 bg-primary-soft/50 px-3 text-[13px] font-bold text-primary transition-colors hover:bg-primary-soft 2xl:h-10"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+                  {parentInitials}
+                </span>
+                <span className="max-w-[96px] truncate">{parentAccount.firstName}</span>
+                <ChevronDown
+                  className={cn('h-3.5 w-3.5 transition-transform', parentMenuOpen && 'rotate-180')}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {parentMenuOpen && (
+                <div className="absolute right-0 top-full z-50 mt-2 w-68 rounded-2xl border border-border bg-surface p-3 shadow-[var(--shadow-lg)]">
+                  <div className="border-b border-border px-2 pb-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-display text-sm font-bold text-foreground">
+                        {parentAccount.firstName} {parentAccount.lastName}
+                      </p>
+                      <span className="rounded-md bg-primary-soft px-2 py-0.5 font-mono text-[10px] font-bold text-primary">
+                        {parentAccount.parentId}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                      {parentAccount.email}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1 py-2">
+                    <Link
+                      to="/schools"
+                      onClick={() => setParentMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-foreground hover:bg-muted hover:text-secondary"
+                    >
+                      <School className="h-3.5 w-3.5 text-secondary" />
+                      Find School &amp; Apply
+                    </Link>
+                    <Link
+                      to="/enroll"
+                      onClick={() => setParentMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-foreground hover:bg-muted hover:text-secondary"
+                    >
+                      <UserCircle2 className="h-3.5 w-3.5 text-secondary" />
+                      My Enrollment Profile
+                    </Link>
+                    <Link
+                      to="/parent"
+                      onClick={() => setParentMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-foreground hover:bg-muted hover:text-secondary"
+                    >
+                      <LayoutDashboard className="h-3.5 w-3.5 text-secondary" />
+                      Parent Dashboard
+                    </Link>
+                  </div>
+
+                  <div className="border-t border-border pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        logoutParent();
+                        setParentMenuOpen(false);
+                      }}
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-destructive hover:bg-destructive/10"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              to="/enroll"
+              className="h-9 rounded-lg border-secondary/70 px-4 text-[13px] font-bold text-primary whitespace-nowrap hover:bg-primary-soft 2xl:h-10 2xl:px-5 2xl:text-sm"
+            >
+              Enroll Now
+            </Button>
+          )}
           <Button
             variant="accent"
             size="sm"
@@ -296,6 +393,29 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
               <ArrowRight className="h-4 w-4 text-secondary" />
             </Link>
 
+            {parentAccount && (
+              <div className="flex items-center justify-between rounded-xl border border-secondary/30 bg-primary-soft/40 px-4 py-3 text-xs">
+                <div>
+                  <p className="font-bold text-primary">
+                    {parentAccount.firstName} {parentAccount.lastName}
+                  </p>
+                  <p className="font-mono text-[11px] font-semibold text-secondary">
+                    Enrolled ID: {parentAccount.parentId}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logoutParent();
+                    setMobileOpen(false);
+                  }}
+                  className="font-semibold text-destructive hover:underline"
+                >
+                  Sign Out
+                </button>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 gap-2 pt-3 sm:grid-cols-3">
               <Button
                 variant="outline"
@@ -306,13 +426,23 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
               >
                 School Login
               </Button>
-              <Button
-                variant="outline"
-                to="/enroll"
-                onClick={() => setMobileOpen(false)}
-              >
-                Enroll Now
-              </Button>
+              {parentAccount ? (
+                <Button
+                  variant="outline"
+                  to="/enroll"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  My Profile ({parentAccount.firstName})
+                </Button>
+              ) : (
+                <Button
+                  variant="outline"
+                  to="/enroll"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Enroll Now
+                </Button>
+              )}
               <Button
                 variant="accent"
                 to="/admissions/apply"

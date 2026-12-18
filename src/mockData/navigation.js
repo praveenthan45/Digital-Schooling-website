@@ -134,14 +134,4 @@ export const FOOTER_COLUMNS = [
       { label: 'Book a Free Demo', path: '/admissions/book-demo' },
     ],
   },
-  {
-    title: 'Resources & Support',
-    links: [
-      { label: 'Parent Resources', path: '/resources/parents' },
-      { label: 'Study Materials', path: '/resources/study-materials' },
-      { label: 'Blog & Webinars', path: '/resources/blog' },
-      { label: 'FAQs', path: '/faqs' },
-      { label: 'Help Center & Contact', path: '/resources/help-center' },
-    ],
-  },
 ];

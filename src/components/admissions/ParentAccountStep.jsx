@@ -79,6 +79,8 @@ export function ParentAccountStep({ onComplete }) {
     handleSubmit,
     watch,
     setValue,
+    getValues,
+    trigger,
     formState: { errors, isValid },
   } = useForm({
     resolver: zodResolver(parentAccountSchema),
@@ -176,7 +178,7 @@ export function ParentAccountStep({ onComplete }) {
             <div>
               <FieldLabel
                 htmlFor="signin-password"
-                info="Demo sign-in: enter any valid email and a password of 6+ characters."
+                info="Enter your registered parent account password (6+ characters)."
               >
                 Password
               </FieldLabel>
@@ -235,9 +237,8 @@ export function ParentAccountStep({ onComplete }) {
 
               {forgotNotice && (
                 <p className="mt-3 rounded-xl bg-sky-50 px-4 py-2.5 text-xs text-[#0F172A]">
-                  Frontend demonstration mode: enter any valid email and 6+ character password
-                  to continue, or click <strong>Create one</strong> to register a new parent
-                  account.
+                  Enter your registered parent email and password to sign in, or click{' '}
+                  <strong>Create one</strong> to register a new Parent/Guardian account.
                 </p>
               )}
             </div>
@@ -360,8 +361,15 @@ export function ParentAccountStep({ onComplete }) {
               <input
                 id="pg-password"
                 type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
                 placeholder="Type password..."
-                {...register('password')}
+                {...register('password', {
+                  onChange: () => {
+                    if (getValues('confirmPassword')) {
+                      trigger('confirmPassword');
+                    }
+                  },
+                })}
                 className={cn(inputBase, 'pr-11', errors.password && 'border-red-600')}
               />
               <button
@@ -384,14 +392,41 @@ export function ParentAccountStep({ onComplete }) {
             )}
           </div>
 
-          {/* Confirm Password */}
+          {/* Confirm Password (supports copy & paste) */}
           <div>
-            <FieldLabel htmlFor="pg-confirm-password">Confirm Password</FieldLabel>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label htmlFor="pg-confirm-password" className="text-sm font-bold text-[#0F172A]">
+                Confirm Password
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  const pw = getValues('password');
+                  if (pw) {
+                    setValue('confirmPassword', pw, { shouldValidate: true, shouldDirty: true });
+                  }
+                }}
+                className="cursor-pointer text-xs font-semibold text-[#2563EB] hover:underline"
+              >
+                Copy from Password
+              </button>
+            </div>
             <div className="relative">
               <input
                 id="pg-confirm-password"
                 type={showConfirmPassword ? 'text' : 'password'}
-                placeholder="Type password..."
+                autoComplete="new-password"
+                placeholder="Type or paste password..."
+                onPaste={(e) => {
+                  const pasted = e.clipboardData?.getData('text');
+                  if (typeof pasted === 'string') {
+                    e.preventDefault();
+                    setValue('confirmPassword', pasted, {
+                      shouldValidate: true,
+                      shouldDirty: true,
+                    });
+                  }
+                }}
                 {...register('confirmPassword')}
                 className={cn(inputBase, 'pr-11', errors.confirmPassword && 'border-red-600')}
               />
@@ -522,18 +557,17 @@ export function ParentAccountStep({ onComplete }) {
           {/* Consent & Privacy Footer Text */}
           <div className="space-y-2.5 pt-2 text-[11px] leading-relaxed text-slate-500">
             <p>
-              By checking the opt-in box above, you consent to receive demonstration SMS and
-              mobile phone communications from KalviNet Academy for admissions and academic
-              services. Message and data rates may apply. You can opt out at any time.
+              By checking the opt-in box above, you consent to receive SMS and mobile phone
+              communications from KalviNet Academy for admissions and academic services. You can
+              opt out at any time.
             </p>
             <p>
-              By creating an account, you acknowledge this is a frontend demonstration (no
-              real student data is stored) and agree to our{' '}
-              <Link to="/about/safety" className="font-semibold text-[#2563EB] underline">
+              By creating an account, you agree to our{' '}
+              <Link to="/about/student-safety" className="font-semibold text-[#2563EB] underline">
                 Terms of Use
               </Link>{' '}
               and{' '}
-              <Link to="/about/safety" className="font-semibold text-[#2563EB] underline">
+              <Link to="/about/student-safety" className="font-semibold text-[#2563EB] underline">
                 Privacy Policy
               </Link>
               .

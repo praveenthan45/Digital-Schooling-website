@@ -15,148 +15,119 @@ import admissionsFamilyWebp from '@/assets/images/section-admissions-family.webp
 import resourcesMentorJpg from '@/assets/images/section-resources-mentor.jpg';
 import resourcesMentorWebp from '@/assets/images/section-resources-mentor.webp';
 
-import heroAdmissionsJpg from '@/assets/images/hero-admissions-online.jpg';
-import heroAdmissionsWebp from '@/assets/images/hero-admissions-online.webp';
-import heroSchoolsJpg from '@/assets/images/hero-schools-student.jpg';
-import heroSchoolsWebp from '@/assets/images/hero-schools-student.webp';
-import heroCurriculumJpg from '@/assets/images/hero-curriculum-teacher.jpg';
-import heroCurriculumWebp from '@/assets/images/hero-curriculum-teacher.webp';
-import heroServicesJpg from '@/assets/images/hero-services-tutoring.jpg';
-import heroServicesWebp from '@/assets/images/hero-services-tutoring.webp';
-import heroBlogJpg from '@/assets/images/hero-blog-reading.jpg';
-import heroBlogWebp from '@/assets/images/hero-blog-reading.webp';
-import heroScienceBoyJpg from '@/assets/images/hero-science-boy.jpg';
-import heroScienceBoyWebp from '@/assets/images/hero-science-boy.webp';
-import heroGradeStageJpg from '@/assets/images/hero-grade-stage.jpg';
-import heroGradeStageWebp from '@/assets/images/hero-grade-stage.webp';
-
 import teacherKavithaJpg from '@/assets/images/teacher-kavitha.jpg';
 import teacherAravindhanJpg from '@/assets/images/teacher-aravindhan.jpg';
 import teacherPriyaJpg from '@/assets/images/teacher-priyadharshini.jpg';
-import studentArtsJpg from '@/assets/images/student-arts.jpg';
-import parentPartnerJpg from '@/assets/images/parent-partner.jpg';
+import teacherLiveJpg from '@/assets/images/teacher-live.jpg';
 
-const SECTION_MEDIA_SETS = {
-  about: {
-    hero: {
-      jpg: aboutStudyJpg,
-      webp: aboutStudyWebp,
-      alt: 'South Indian student wearing headphones and studying on a laptop',
-    },
-    block1: {
-      jpg: teacherKavithaJpg,
-      alt: 'South Indian senior educator guiding live Tamil-first learning',
-      badge: 'TN TET Certified',
-      backdrop: 'bg-[#38BDF8]/25',
-    },
-    block2: {
-      jpg: parentPartnerJpg,
-      alt: 'South Indian parent and child learning calmly together at home',
-      badge: 'Home Safety First',
-      backdrop: 'bg-[#FDE047]/45',
-    },
+import heroNavSafetyJpg from '@/assets/images/hero-nav-safety.jpg';
+import heroNavSubjectsJpg from '@/assets/images/hero-nav-subjects.jpg';
+import heroNavScheduleJpg from '@/assets/images/hero-nav-schedule.jpg';
+import heroNavPersonalizedJpg from '@/assets/images/hero-nav-personalized.jpg';
+import heroNavTechnologyJpg from '@/assets/images/hero-nav-technology.jpg';
+import heroNavMaterialsJpg from '@/assets/images/hero-nav-materials.jpg';
+import heroNavEligibilityJpg from '@/assets/images/hero-nav-eligibility.jpg';
+import heroNavTransferJpg from '@/assets/images/hero-nav-transfer.jpg';
+
+const PAGE_LAYOUT_VARIANTS = {
+  'about-mission': 'editorial',
+  'about-why-choose-us': 'trust',
+  'about-student-safety': 'specs',
+  'academics-subjects': 'specs',
+  'academics-stem': 'trust',
+  'academics-special-learning': 'editorial',
+  'academics-advanced-learning': 'specs',
+  'how-online-classroom': 'trust',
+  'how-personalized-learning': 'timeline',
+  'how-technology': 'specs',
+  'how-learning-materials': 'timeline',
+  'admissions-eligibility': 'timeline',
+  'admissions-transfer': 'timeline',
+  'resources-parents': 'editorial',
+  'resources-students': 'timeline',
+  'resources-study-materials': 'specs',
+  'resources-webinars': 'trust',
+  'resources-help-center': 'trust',
+};
+
+const PAGE_HERO_MEDIA = {
+  'about-mission': {
+    jpg: aboutStudyJpg,
+    webp: aboutStudyWebp,
+    alt: 'South Indian student wearing headphones and studying on a laptop',
   },
-  academics: {
-    hero: {
-      jpg: academicsStemJpg,
-      webp: academicsStemWebp,
-      alt: 'South Indian STEM educator explaining concepts on a digital tablet',
-    },
-    block1: {
-      jpg: heroCurriculumJpg,
-      webp: heroCurriculumWebp,
-      alt: 'South Indian mathematics teacher demonstrating geometry live',
-      badge: 'Samacheer Kalvi',
-      backdrop: 'bg-[#FDE047]/45',
-    },
-    block2: {
-      jpg: heroScienceBoyJpg,
-      webp: heroScienceBoyWebp,
-      alt: 'South Indian middle-school boy listening to an online science lesson',
-      badge: 'STEM & Labs',
-      backdrop: 'bg-[#38BDF8]/25',
-    },
+  'about-why-choose-us': {
+    jpg: studentLifeJpg,
+    webp: studentLifeWebp,
+    alt: 'Smiling South Indian student holding textbooks and a tablet',
   },
-  how: {
-    hero: {
-      jpg: howClassroomJpg,
-      webp: howClassroomWebp,
-      alt: 'South Indian student taking notes beside a laptop during live online class',
-    },
-    block1: {
-      jpg: heroServicesJpg,
-      webp: heroServicesWebp,
-      alt: 'South Indian educator leading a 1-on-1 online doubt-clearing session',
-      badge: 'Live IST Cohorts',
-      backdrop: 'bg-[#38BDF8]/25',
-    },
-    block2: {
-      jpg: heroSchoolsJpg,
-      webp: heroSchoolsWebp,
-      alt: 'South Indian student wearing headphones and writing notes from home',
-      badge: '4G Low-Bandwidth',
-      backdrop: 'bg-[#86EFAC]/40',
-    },
+  'about-student-safety': {
+    jpg: heroNavSafetyJpg,
+    alt: 'South Indian mother and daughter learning calmly together at a safe home desk',
   },
-  student: {
-    hero: {
-      jpg: studentLifeJpg,
-      webp: studentLifeWebp,
-      alt: 'Smiling South Indian student holding textbooks and a tablet',
-    },
-    block1: {
-      jpg: studentArtsJpg,
-      alt: 'South Indian student exploring creative arts and music clubs',
-      badge: 'Clubs & Arts',
-      backdrop: 'bg-[#FDE047]/45',
-    },
-    block2: {
-      jpg: heroGradeStageJpg,
-      webp: heroGradeStageWebp,
-      alt: 'Young South Indian student raising her hand during an interactive class',
-      badge: 'Moderated Peer Rooms',
-      backdrop: 'bg-[#38BDF8]/25',
-    },
+  'academics-subjects': {
+    jpg: heroNavSubjectsJpg,
+    alt: 'South Indian student studying Tamil, Mathematics, and Science with textbooks and laptop',
   },
-  admissions: {
-    hero: {
-      jpg: admissionsFamilyJpg,
-      webp: admissionsFamilyWebp,
-      alt: 'South Indian parent and student reviewing digital school programs on a laptop',
-    },
-    block1: {
-      jpg: heroAdmissionsJpg,
-      webp: heroAdmissionsWebp,
-      alt: 'South Indian teacher conducting an online orientation session',
-      badge: 'LKG – Class 12',
-      backdrop: 'bg-[#38BDF8]/25',
-    },
-    block2: {
-      jpg: teacherPriyaJpg,
-      alt: 'South Indian admissions mentor supporting transfer families',
-      badge: 'TC & EMIS Ready',
-      backdrop: 'bg-[#FDE047]/45',
-    },
+  'academics-stem': {
+    jpg: academicsStemJpg,
+    webp: academicsStemWebp,
+    alt: 'South Indian STEM educator explaining concepts on a digital tablet',
   },
-  resources: {
-    hero: {
-      jpg: resourcesMentorJpg,
-      webp: resourcesMentorWebp,
-      alt: 'Friendly South Indian academic mentor holding a study textbook',
-    },
-    block1: {
-      jpg: heroBlogJpg,
-      webp: heroBlogWebp,
-      alt: 'South Indian mother and daughter reading study guides together',
-      badge: 'Parent Toolkits',
-      backdrop: 'bg-[#FDE047]/45',
-    },
-    block2: {
-      jpg: teacherAravindhanJpg,
-      alt: 'South Indian educator preparing chapter revision materials',
-      badge: 'Tamil & English',
-      backdrop: 'bg-[#38BDF8]/25',
-    },
+  'academics-special-learning': {
+    jpg: teacherPriyaJpg,
+    alt: 'South Indian educator supporting inclusive learning needs',
+  },
+  'academics-advanced-learning': {
+    jpg: teacherAravindhanJpg,
+    alt: 'Senior South Indian mathematics mentor guiding advanced learners',
+  },
+  'how-online-classroom': {
+    jpg: howClassroomJpg,
+    webp: howClassroomWebp,
+    alt: 'South Indian student taking notes beside a laptop during live online class',
+  },
+  'how-personalized-learning': {
+    jpg: heroNavPersonalizedJpg,
+    alt: 'South Indian student using a stylus on a digital tablet for personalized practice',
+  },
+  'how-technology': {
+    jpg: heroNavTechnologyJpg,
+    alt: 'South Indian student adjusting laptop webcam beside headphones and 4G Wi-Fi router',
+  },
+  'how-learning-materials': {
+    jpg: heroNavMaterialsJpg,
+    alt: 'Young South Indian student unboxing printed textbooks and hands-on science kits',
+  },
+  'admissions-eligibility': {
+    jpg: heroNavEligibilityJpg,
+    alt: 'South Indian parents and young child waving during an online admission welcome session',
+  },
+  'admissions-transfer': {
+    jpg: heroNavTransferJpg,
+    alt: 'South Indian father and teenage student reviewing transfer folders on a video call',
+  },
+  'resources-parents': {
+    jpg: resourcesMentorJpg,
+    webp: resourcesMentorWebp,
+    alt: 'Friendly South Indian academic mentor holding a study textbook',
+  },
+  'resources-students': {
+    jpg: heroNavScheduleJpg,
+    alt: 'South Indian student following a morning study timetable on a laptop',
+  },
+  'resources-study-materials': {
+    jpg: teacherKavithaJpg,
+    alt: 'South Indian educator preparing chapter revision guides and study sheets',
+  },
+  'resources-webinars': {
+    jpg: teacherLiveJpg,
+    alt: 'South Indian educator hosting a live parent and student webinar',
+  },
+  'resources-help-center': {
+    jpg: admissionsFamilyJpg,
+    webp: admissionsFamilyWebp,
+    alt: 'South Indian parent and student exploring digital school support resources',
   },
 };
 
@@ -164,14 +135,14 @@ export function DynamicContentPage({ pageKey }) {
   const page = SECTION_PAGES[pageKey];
   if (!page) return <NotFoundPage />;
 
-  const category = pageKey.split('-')[0];
-  const mediaSet = SECTION_MEDIA_SETS[category] || SECTION_MEDIA_SETS.about;
+  const heroMedia = PAGE_HERO_MEDIA[pageKey] || PAGE_HERO_MEDIA['about-mission'];
+  const layoutVariant = PAGE_LAYOUT_VARIANTS[pageKey] || 'editorial';
 
   return (
     <EditorialPageTemplate
       {...page}
-      heroMedia={mediaSet.hero}
-      sectionMedia={[mediaSet.block1, mediaSet.block2]}
+      heroMedia={heroMedia}
+      layoutVariant={layoutVariant}
     />
   );
 }

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
-export function Accordion({ items = [] }) {
-  const [openId, setOpenId] = useState(items[0]?.id || null);
+export function Accordion({ items = [], defaultOpenFirst = true }) {
+  const [openId, setOpenId] = useState(defaultOpenFirst ? items[0]?.id || null : null);
 
   return (
     <div className="space-y-3">

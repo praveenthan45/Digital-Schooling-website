@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Video,
@@ -7,10 +7,12 @@ import {
   FileCheck2,
   ClipboardList,
   BarChart3,
-  ArrowLeft,
   Menu,
   X,
   Bell,
+  User,
+  LogOut,
+  ChevronDown,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { PageHead } from '@/components/seo/PageHead';
@@ -27,16 +29,23 @@ const LMS_NAV = [
 ];
 
 export function LmsLayout() {
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const unreadCount = LMS_INITIAL_NOTIFICATIONS.filter((n) => !n.read).length;
 
+  const handleLogout = () => {
+    setProfileOpen(false);
+    navigate('/');
+  };
+
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen bg-background text-foreground lg:h-screen lg:overflow-hidden">
       <PageHead title="Student LMS Portal | KalviNet Demo" noIndex />
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-border bg-surface p-5 lg:flex">
+      {/* Desktop Sidebar (Fixed — does not scroll with dashboard content) */}
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-border bg-surface p-5 lg:flex lg:h-full lg:overflow-y-auto">
         <div className="space-y-8">
-          <Link to="/lms" className="block">
+          <Link to="/" title="Return to KalviNet Academy website" className="block">
             <BrandLogo compact showSubtext={false} />
             <p className="mt-1 text-[11px] font-semibold text-secondary">
               Student LMS • {LMS_STUDENT_PROFILE.grade}
@@ -68,7 +77,7 @@ export function LmsLayout() {
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-border pt-4">
+        <div className="border-t border-border pt-4">
           <div className="rounded-xl bg-background p-3 text-xs">
             <p className="font-bold text-foreground">{LMS_STUDENT_PROFILE.name}</p>
             <p className="text-muted-foreground">{LMS_STUDENT_PROFILE.curriculum}</p>
@@ -76,18 +85,11 @@ export function LmsLayout() {
               Teaching Language: {LMS_STUDENT_PROFILE.teachingLanguage}
             </p>
           </div>
-          <Link
-            to="/"
-            className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Public School Site
-          </Link>
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex flex-1 flex-col">
+      {/* Main Content Area (Only this column scrolls on desktop) */}
+      <div className="flex flex-1 flex-col lg:h-full lg:overflow-y-auto">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-surface/95 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-3">
@@ -120,12 +122,45 @@ export function LmsLayout() {
                 <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-accent" />
               )}
             </Link>
-            <Link
-              to="/"
-              className="hidden rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted sm:inline-flex"
-            >
-              Public Site
-            </Link>
+
+            {/* Profile Dropdown (Username + Logout) */}
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Open profile menu"
+                aria-expanded={profileOpen}
+                onClick={() => setProfileOpen((prev) => !prev)}
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-border bg-background px-2.5 text-xs font-semibold text-foreground hover:bg-muted"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-on-primary">
+                  <User className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+              </button>
+
+              {profileOpen && (
+                <div className="absolute right-0 top-full z-40 mt-2 w-60 rounded-2xl border border-border bg-surface p-3 shadow-[var(--shadow-lg)]">
+                  <div className="border-b border-border px-2 pb-2.5">
+                    <p className="font-display text-sm font-bold text-foreground">
+                      {LMS_STUDENT_PROFILE.name}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
+                      kavin.student1042 • {LMS_STUDENT_PROFILE.grade}
+                    </p>
+                  </div>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-destructive hover:bg-destructive/10"
+                    >
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      Logout
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 

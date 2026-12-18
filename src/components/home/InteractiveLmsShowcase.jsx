@@ -159,7 +159,7 @@ export function InteractiveLmsShowcase() {
                           {sub.progress}%
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-muted-foreground">{sub.topic}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{sub.topic}</p>
                       <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
                           className={cn('h-full rounded-full transition-all', sub.accent)}
@@ -171,28 +171,20 @@ export function InteractiveLmsShowcase() {
                 })}
               </div>
 
-              {/* Active Subject Live Context Bar */}
+              {/* Active Subject Interactive Preview Bar */}
               <div
                 className={cn(
-                  'flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs',
+                  'flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs',
                   activeSubject.tint
                 )}
               >
                 <div className="flex items-center gap-2 text-foreground">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                   <span>
                     <strong>{activeSubject.title}:</strong> {activeSubject.note}
                   </span>
                 </div>
-                <span className="font-bold text-primary">
-                  {activeNav === 'schedule'
-                    ? '09:00 AM IST'
-                    : activeNav === 'doubts'
-                      ? '04:30 PM Doubt Clinic'
-                      : activeNav === 'live'
-                        ? 'HD Replay Ready'
-                        : 'Samacheer Kalvi'}
-                </span>
+                <span className="font-bold text-primary">HD Replay Ready</span>
               </div>
             </div>
           </div>

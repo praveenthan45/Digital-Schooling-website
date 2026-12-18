@@ -25,7 +25,7 @@ export const brandConfig = {
     whatsapp: '+91 98400 12345',
     email: 'admissions@kalvinet.edu.in',
     supportHours: 'Mon–Sat, 08:30 AM – 06:30 PM IST',
-    headquarters: 'T. Nagar, Chennai, Tamil Nadu 600017',
+    headquarters: 'Chennai, Tamil Nadu',
   },
 
   // Trust Metrics

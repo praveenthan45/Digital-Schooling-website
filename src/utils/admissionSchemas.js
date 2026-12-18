@@ -43,40 +43,7 @@ export const parentAccountSchema = z
   });
 
 export const admissionApplicationSchema = z.object({
-  // Step 1: Student Information (Fictional Demo Only)
-  studentFirstName: z.string().trim().min(2, 'Student first name is required (min 2 characters).'),
-  studentLastName: z.string().trim().min(1, 'Student last name is required.'),
-  dob: z.string().min(1, 'Date of birth is required.'),
-  gender: z.enum(['Female', 'Male', 'Prefer not to say']),
-  motherTongue: z.string().min(1, 'Please select primary/mother tongue.'),
-
-  // Step 2: Parent / Guardian Information
-  guardianName: z.string().trim().min(2, 'Parent or guardian full name is required.'),
-  relationship: z.enum(['Mother', 'Father', 'Legal Guardian']),
-  guardianPhone: indianPhoneSchema,
-  guardianEmail: emailSchema,
-  alternatePhone: z
-    .string()
-    .trim()
-    .optional()
-    .refine(
-      (val) => !val || /^(\+91[\s-]?)?[6-9]\d{9}$/.test(val),
-      'Alternate number must be a valid 10-digit Indian mobile number.'
-    ),
-
-  // Step 3: Address & Regional Information
-  addressLine: z.string().trim().min(5, 'Please enter a valid street/locality address.'),
-  state: z.string().min(1, 'State / UT is required.'),
-  district: z.string().min(1, 'District / City is required.'),
-  pinCode: indianPinSchema,
-
-  // Step 4: Previous Academic Information
-  previousSchool: z.string().trim().min(2, 'Previous school name (or "First Time Learner") is required.'),
-  previousBoard: z.string().min(1, 'Please select previous curriculum/board.'),
-  lastGradeCompleted: z.string().min(1, 'Please select last completed grade.'),
-  tcAvailable: z.enum(['Yes, Ready', 'Will Submit Before June', 'Not Applicable (LKG/UKG/Class 1)']),
-
-  // Step 5: School, Grade & Curriculum Selection
+  // Step 1: School, Grade, Subjects & Fee Structure
   schoolId: z.string().min(1, 'Please select a school.'),
   academicYear: z.string().min(1, 'Academic year is required.'),
   targetGrade: z.string().min(1, 'Target grade is required.'),
@@ -84,15 +51,33 @@ export const admissionApplicationSchema = z.object({
   hscStream: z.string().optional(),
   paymentPlan: z.enum(['annual', 'term']),
 
-  // Step 6: Simulated Document Upload (Metadata Only)
-  docBirthCert: z.string().min(1, 'Please attach a sample Birth Certificate file (demo only).'),
-  docAddressProof: z.string().min(1, 'Please attach a sample Address Proof file (demo only).'),
+  // Step 2: Student Information
+  studentFirstName: z.string().trim().min(2, 'Student first name is required (min 2 characters).'),
+  studentLastName: z.string().trim().min(1, 'Student last name is required.'),
+  dob: z.string().min(1, 'Date of birth is required.'),
+  gender: z.enum(['Female', 'Male', 'Prefer not to say']),
+  motherTongue: z.string().min(1, 'Please select primary/mother tongue.'),
+
+  // Step 3: Parent / Guardian & Region
+  guardianName: z.string().trim().min(2, 'Parent or guardian full name is required.'),
+  relationship: z.enum(['Mother', 'Father', 'Legal Guardian']),
+  guardianPhone: indianPhoneSchema,
+  guardianEmail: emailSchema,
+  state: z.string().min(1, 'State / UT is required.'),
+  district: z.string().min(1, 'District / City is required.'),
+
+  // Step 4: Previous Academics & Optional Documents
+  previousSchool: z.string().trim().min(2, 'Previous school name (or "First Time Learner") is required.'),
+  previousBoard: z.string().min(1, 'Please select previous curriculum/board.'),
+  lastGradeCompleted: z.string().min(1, 'Please select last completed grade.'),
+  tcAvailable: z.enum(['Yes, Ready', 'Will Submit Before June', 'Not Applicable (LKG/UKG/Class 1)']),
+  docBirthCert: z.string().optional(),
   docPreviousMarks: z.string().optional(),
   docTransferCert: z.string().optional(),
 
-  // Step 7: Parent Consent & Review
+  // Step 5: Parent Consent & Review
   consentAccuracy: z.literal(true, {
-    errorMap: () => ({ message: 'Please confirm that you understand this is a fictional demonstration.' }),
+    errorMap: () => ({ message: 'Please confirm that the application details are accurate.' }),
   }),
   consentTerms: z.literal(true, {
     errorMap: () => ({ message: 'Please accept the academic communication & privacy notice.' }),
@@ -100,13 +85,11 @@ export const admissionApplicationSchema = z.object({
 });
 
 export const STEP_FIELDS = {
-  1: ['studentFirstName', 'studentLastName', 'dob', 'gender', 'motherTongue'],
-  2: ['guardianName', 'relationship', 'guardianPhone', 'guardianEmail', 'alternatePhone'],
-  3: ['addressLine', 'state', 'district', 'pinCode'],
+  1: ['schoolId', 'academicYear', 'targetGrade', 'targetCurriculum', 'hscStream', 'paymentPlan'],
+  2: ['studentFirstName', 'studentLastName', 'dob', 'gender', 'motherTongue'],
+  3: ['guardianName', 'relationship', 'guardianPhone', 'guardianEmail', 'state', 'district'],
   4: ['previousSchool', 'previousBoard', 'lastGradeCompleted', 'tcAvailable'],
-  5: ['schoolId', 'academicYear', 'targetGrade', 'targetCurriculum', 'hscStream', 'paymentPlan'],
-  6: ['docBirthCert', 'docAddressProof', 'docPreviousMarks', 'docTransferCert'],
-  7: ['consentAccuracy', 'consentTerms'],
+  5: ['consentAccuracy', 'consentTerms'],
 };
 
 export const bookDemoSchema = z.object({

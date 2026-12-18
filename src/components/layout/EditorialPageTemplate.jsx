@@ -1,41 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageTransition } from '@/components/ui/PageTransition';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PictureImage } from '@/components/ui/PictureImage';
 import { cn } from '@/utils/cn';
-
-function SplitMediaBlock({ media, align = 'left' }) {
-  if (!media) return null;
-  return (
-    <div
-      className={cn(
-        'relative mx-auto w-full max-w-[400px] lg:col-span-5',
-        align === 'left' ? 'lg:order-1' : 'lg:order-2'
-      )}
-    >
-      <div
-        aria-hidden="true"
-        className={cn(
-          'absolute -inset-3 -rotate-2 rounded-[36px] sm:-inset-4',
-          media.backdrop || 'bg-[#38BDF8]/25'
-        )}
-      />
-      <div className="relative overflow-hidden rounded-[28px] border-4 border-white bg-white shadow-[0_18px_40px_-12px_rgba(15,23,42,0.16)]">
-        <PictureImage
-          webpSrc={media.webp}
-          fallbackSrc={media.jpg}
-          alt={media.alt}
-          width={640}
-          height={480}
-          className="aspect-[4/3] w-full object-cover object-top"
-        />
-      </div>
-    </div>
-  );
-}
 
 export function EditorialPageTemplate({
   breadcrumbs = [],
@@ -45,22 +15,30 @@ export function EditorialPageTemplate({
   primaryCta = { label: 'Apply Now', to: '/admissions/apply' },
   secondaryCta = { label: 'Enroll Now', to: '/enroll' },
   heroMedia = null,
-  sectionMedia = [],
+  layoutVariant = 'editorial',
   highlights = [],
   sections = [],
   relatedLinks = [],
 }) {
   const firstSection = sections[0];
   const extraSections = sections.slice(1);
-  const firstHalfItems = firstSection?.items?.slice(0, 2) || [];
-  const secondHalfItems = firstSection?.items?.slice(2) || [];
+  const allFirstItems = firstSection?.items || [];
+
+  const isSpecs = layoutVariant === 'specs';
+  const isTimeline = layoutVariant === 'timeline';
+  const isTrust = layoutVariant === 'trust';
 
   return (
     <PageTransition>
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Page Hero */}
-      <section className="border-b border-border bg-background py-12 sm:py-16">
+      <section
+        className={cn(
+          'border-b border-border py-12 sm:py-16',
+          isSpecs ? 'bg-[#F4F7FB]' : 'bg-background'
+        )}
+      >
         <Container>
           <div className={heroMedia ? 'grid items-center gap-10 lg:grid-cols-12' : ''}>
             <div className={heroMedia ? 'space-y-5 lg:col-span-7' : 'max-w-3xl space-y-5'}>
@@ -117,37 +95,75 @@ export function EditorialPageTemplate({
         </Container>
       </section>
 
-      {/* Key Highlights Strip */}
+      {/* Highlights Strip (Varied by layoutVariant) */}
       {highlights.length > 0 && (
-        <section className="border-b border-border bg-surface py-10">
+        <section
+          className={cn(
+            'border-b border-border py-10 sm:py-12',
+            isSpecs ? 'bg-background' : 'bg-surface'
+          )}
+        >
           <Container>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {highlights.map((item) => (
-                <div key={item.title} className="space-y-1.5">
-                  <div className="flex items-center gap-2 font-display text-base font-bold text-foreground">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
-                    <span>{item.title}</span>
+            {isTrust ? (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {highlights.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border border-border/80 bg-background p-6 shadow-[var(--shadow-xs)]"
+                  >
+                    <div className="flex items-center gap-2.5 font-display text-base font-bold text-primary">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-secondary" />
+                      <span>{item.title}</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
                   </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : isSpecs ? (
+              <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
+                {highlights.map((item, idx) => (
+                  <div
+                    key={item.title}
+                    className="grid gap-2 px-6 py-4 sm:grid-cols-12 sm:items-center"
+                  >
+                    <div className="flex items-center gap-3 font-display text-sm font-bold text-primary sm:col-span-5">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#EAF2FF] text-xs font-bold text-secondary">
+                        0{idx + 1}
+                      </span>
+                      <span>{item.title}</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground sm:col-span-7">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {highlights.map((item) => (
+                  <div key={item.title} className="space-y-1.5 border-l-2 border-secondary/40 pl-4">
+                    <div className="flex items-center gap-2 font-display text-base font-bold text-foreground">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
+                      <span>{item.title}</span>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </Container>
         </section>
       )}
 
-      {/* Alternating Image + Concise 2-3 Line Explanation Blocks */}
+      {/* Main Content Section (Distinct structure per layoutVariant) */}
       {firstSection && (
         <section className="py-14 sm:py-20">
-          <Container className="space-y-16 sm:space-y-20">
-            {/* Block 1: Image on LEFT, Explanation + Key Points on RIGHT */}
-            <div className="grid items-center gap-10 lg:grid-cols-12">
-              <SplitMediaBlock media={sectionMedia[0]} align="left" />
-
-              <div className="space-y-5 lg:order-2 lg:col-span-7">
-                <div className="space-y-2">
+          <Container className="space-y-14 sm:space-y-16">
+            {isTimeline ? (
+              <>
+                <div className="max-w-3xl space-y-3">
                   <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                    Key Approach
+                    Step-by-Step Guide
                   </p>
                   <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
                     {firstSection.heading}
@@ -159,56 +175,17 @@ export function EditorialPageTemplate({
                   )}
                 </div>
 
-                {firstHalfItems.length > 0 && (
-                  <div className="grid gap-4 pt-2 sm:grid-cols-2">
-                    {firstHalfItems.map((card) => (
+                {allFirstItems.length > 0 && (
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    {allFirstItems.map((card, idx) => (
                       <div
                         key={card.title}
-                        className="space-y-1.5 border-l-2 border-secondary/50 pl-4"
+                        className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-[var(--shadow-xs)]"
                       >
-                        {card.meta && (
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-secondary">
-                            {card.meta}
-                          </p>
-                        )}
-                        <h3 className="font-display text-base font-bold text-foreground">
-                          {card.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">{card.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Block 2: Explanation + Key Points on LEFT, Different Image on RIGHT */}
-            {(firstSection.paragraphs?.[1] || secondHalfItems.length > 0) && (
-              <div className="grid items-center gap-10 border-t border-border pt-14 lg:grid-cols-12">
-                <SplitMediaBlock media={sectionMedia[1]} align="right" />
-
-                <div className="space-y-5 lg:order-1 lg:col-span-7">
-                  <div className="space-y-2">
-                    <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                      How It Helps Families
-                    </p>
-                    <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
-                      {firstSection.summary || 'Designed for South Indian Students'}
-                    </h2>
-                    {firstSection.paragraphs?.[1] && (
-                      <p className="text-base leading-relaxed text-muted-foreground">
-                        {firstSection.paragraphs[1]}
-                      </p>
-                    )}
-                  </div>
-
-                  {secondHalfItems.length > 0 && (
-                    <div className="grid gap-4 pt-2 sm:grid-cols-2">
-                      {secondHalfItems.map((card) => (
-                        <div
-                          key={card.title}
-                          className="space-y-1.5 border-l-2 border-accent pl-4"
-                        >
+                        <div className="space-y-3">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+                            {idx + 1}
+                          </span>
                           {card.meta && (
                             <p className="text-[11px] font-bold uppercase tracking-wider text-secondary">
                               {card.meta}
@@ -221,15 +198,156 @@ export function EditorialPageTemplate({
                             {card.desc}
                           </p>
                         </div>
-                      ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {firstSection.paragraphs?.[1] && (
+                  <div className="rounded-3xl border border-sky-200/70 bg-[#EAF5FF]/60 p-6 sm:p-8">
+                    <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                      {firstSection.summary || 'Key Takeaway for Families'}
+                    </p>
+                    <p className="mt-2 max-w-4xl text-base leading-relaxed text-foreground">
+                      {firstSection.paragraphs[1]}
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : isSpecs ? (
+              <>
+                <div className="grid gap-8 lg:grid-cols-12">
+                  <div className="space-y-3 lg:col-span-5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-3 py-1 text-xs font-bold text-secondary">
+                      <Layers className="h-3.5 w-3.5" />
+                      Structured Overview
+                    </span>
+                    <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                      {firstSection.heading}
+                    </h2>
+                    {firstSection.paragraphs?.map((p, i) => (
+                      <p key={i} className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                    {allFirstItems.map((card) => (
+                      <div
+                        key={card.title}
+                        className="rounded-2xl border border-border bg-[#F8FAFC] p-5"
+                      >
+                        {card.meta && (
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-secondary">
+                            {card.meta}
+                          </p>
+                        )}
+                        <h3 className="mt-1 font-display text-base font-bold text-primary">
+                          {card.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                          {card.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : isTrust ? (
+              <>
+                <div className="grid gap-10 lg:grid-cols-12">
+                  <div className="space-y-4 lg:col-span-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                      How It Works in Practice
+                    </p>
+                    <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                      {firstSection.heading}
+                    </h2>
+                    {firstSection.paragraphs?.map((p, i) => (
+                      <p key={i} className="text-base leading-relaxed text-muted-foreground">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                  <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+                    {allFirstItems.map((card) => (
+                      <div
+                        key={card.title}
+                        className="rounded-2xl border border-border bg-white p-5 shadow-[var(--shadow-xs)]"
+                      >
+                        {card.meta && (
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-secondary">
+                            {card.meta}
+                          </p>
+                        )}
+                        <h3 className="mt-1 font-display text-base font-bold text-foreground">
+                          {card.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                          {card.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              /* editorial */
+              <>
+                <div className="grid gap-8 lg:grid-cols-12">
+                  <div className="space-y-4 lg:col-span-6">
+                    <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                      Core Educational Principles
+                    </p>
+                    <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                      {firstSection.heading}
+                    </h2>
+                    {firstSection.paragraphs?.[0] && (
+                      <p className="text-base leading-relaxed text-muted-foreground">
+                        {firstSection.paragraphs[0]}
+                      </p>
+                    )}
+                  </div>
+                  {firstSection.paragraphs?.[1] && (
+                    <div className="flex items-center lg:col-span-6">
+                      <div className="rounded-2xl border-l-4 border-primary bg-[#F4F7FB] p-6">
+                        <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                          {firstSection.summary || 'Designed for South Indian Students'}
+                        </p>
+                        <p className="mt-2 text-base leading-relaxed text-foreground">
+                          {firstSection.paragraphs[1]}
+                        </p>
+                      </div>
                     </div>
                   )}
                 </div>
-              </div>
+
+                {allFirstItems.length > 0 && (
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    {allFirstItems.map((card, idx) => (
+                      <div
+                        key={card.title}
+                        className="rounded-2xl border border-border bg-white p-5"
+                      >
+                        <span className="font-display text-xs font-bold text-secondary">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="mt-1.5 font-display text-base font-bold text-foreground">
+                          {card.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                          {card.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
 
             {/* Any Additional Sections */}
-            {extraSections.map((sec, idx) => (
+            {extraSections.map((sec) => (
               <div
                 key={sec.heading}
                 className="grid gap-8 border-t border-border pt-12 lg:grid-cols-12"
