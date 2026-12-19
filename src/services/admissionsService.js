@@ -2,9 +2,9 @@ import { apiRequest } from './apiClient';
 import {
   ADMISSION_STEPS,
   INDIAN_DOCUMENT_CHECKLIST,
-  FEE_SCHEDULE_INR,
   ACADEMIC_CALENDAR_IST,
 } from '@/mockData/admissions';
+import { getLiveFeeSchedule } from '@/services/feeScheduleStore';
 
 /**
  * Ephemeral in-memory session store for simulated application tracking.
@@ -65,7 +65,7 @@ export const admissionsService = {
       mockResolver: () => ({
         steps: ADMISSION_STEPS,
         documents: INDIAN_DOCUMENT_CHECKLIST,
-        fees: FEE_SCHEDULE_INR,
+        fees: getLiveFeeSchedule().fees,
         calendar: ACADEMIC_CALENDAR_IST,
       }),
     });
@@ -77,7 +77,8 @@ export const admissionsService = {
       body: { bandId, paymentPlan, hasSiblingDiscount },
       delayMs: 80,
       mockResolver: () => {
-        const band = FEE_SCHEDULE_INR.find((f) => f.bandId === bandId) || FEE_SCHEDULE_INR[1];
+        const liveFees = getLiveFeeSchedule().fees;
+        const band = liveFees.find((f) => f.bandId === bandId) || liveFees[1];
         const base = paymentPlan === 'term' ? band.termFee * 3 : band.annualFee;
         const discount = hasSiblingDiscount ? Math.round(base * 0.1) : 0;
         const total = base - discount + band.kitFee;

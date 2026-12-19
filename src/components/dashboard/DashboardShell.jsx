@@ -85,7 +85,7 @@ export function DashboardShell({ roleKey, roleLabel, navItems = [], children }) 
       </aside>
 
       {/* Main Column (Only this column scrolls on desktop) */}
-      <div className="flex flex-1 flex-col lg:h-full lg:overflow-y-auto">
+      <div className="flex min-w-0 flex-1 flex-col lg:h-full lg:overflow-y-auto">
         {/* Responsive Top Bar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-surface/95 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-3">

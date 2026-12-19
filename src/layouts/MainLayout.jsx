@@ -14,6 +14,9 @@ const GlobalSearchModal = lazy(() =>
 const SchoolLoginModal = lazy(() =>
   import('@/components/interactive/SchoolLoginModal').then((m) => ({ default: m.SchoolLoginModal }))
 );
+const KalviAiWidget = lazy(() =>
+  import('@/components/interactive/KalviAiWidget').then((m) => ({ default: m.KalviAiWidget }))
+);
 
 export function MainLayout() {
   const [counsellingOpen, setCounsellingOpen] = useState(false);
@@ -59,6 +62,7 @@ export function MainLayout() {
         {loginOpen && (
           <SchoolLoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
         )}
+        <KalviAiWidget />
       </Suspense>
     </div>
   );

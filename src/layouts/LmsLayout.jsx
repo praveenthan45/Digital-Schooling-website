@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -18,6 +18,10 @@ import { BrandLogo } from '@/components/brand/BrandLogo';
 import { PageHead } from '@/components/seo/PageHead';
 import { LMS_STUDENT_PROFILE, LMS_INITIAL_NOTIFICATIONS } from '@/mockData/lmsData';
 import { cn } from '@/utils/cn';
+
+const KalviAiWidget = lazy(() =>
+  import('@/components/interactive/KalviAiWidget').then((m) => ({ default: m.KalviAiWidget }))
+);
 
 const LMS_NAV = [
   { label: 'Dashboard', path: '/lms', icon: LayoutDashboard, end: true },
@@ -198,6 +202,10 @@ export function LmsLayout() {
           </div>
         </main>
       </div>
+
+      <Suspense fallback={null}>
+        <KalviAiWidget />
+      </Suspense>
     </div>
   );
 }

@@ -1,0 +1,109 @@
+# Production Docker Compose stack for KalviNet Academy + Kalvi AI
+# Default startup (frontend + FastAPI backend with persistent ChromaDB):
+#   docker compose up -d --build
+# With optional MySQL database:
+#   docker compose --profile mysql up -d --build
+# Run knowledge base sync job:
+#   docker compose --profile jobs run --rm rag-sync
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_BASE_URL: ""
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      # Uncomment when TLS certificates are mounted below:
+      # - "443:443"
+    volumes:
+      - ./deploy/nginx/certs:/etc/nginx/certs:ro
+    networks:
+      - kalvi_net
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: production
+      RAG_SOURCE_ROOT: /app/website_src
+      CHROMA_PERSIST_DIR: /app/data/chroma
+      RAG_APPROVED_DOCS_DIR: /app/data/approved_docs
+    volumes:
+      - chroma_data:/app/data/chroma
+      - approved_docs:/app/data/approved_docs
+      - sqlite_data:/app/data
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ai/health', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    networks:
+      - kalvi_net
+
+  # Optional MySQL 8.4 service for authenticated conversation persistence
+  mysql:
+    profiles: ["mysql"]
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-kalvinet_ai}
+      MYSQL_USER: ${MYSQL_USER:-kalvi_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me-in-env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-password-in-env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kalvi_net
+
+  # One-shot RAG knowledge base synchronization job
+  rag-sync:
+    profiles: ["jobs"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - ./backend/.env
+    environment:
+      RAG_SOURCE_ROOT: /app/website_src
+      CHROMA_PERSIST_DIR: /app/data/chroma
+      RAG_APPROVED_DOCS_DIR: /app/data/approved_docs
+    volumes:
+      - chroma_data:/app/data/chroma
+      - approved_docs:/app/data/approved_docs
+    command: ["python", "scripts/ingest_knowledge.py", "--verify-persistence"]
+    networks:
+      - kalvi_net
+
+volumes:
+  chroma_data:
+  approved_docs:
+  sqlite_data:
+  mysql_data:
+
+networks:
+  kalvi_net:
+    driver: bridge

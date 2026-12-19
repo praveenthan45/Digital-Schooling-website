@@ -11,6 +11,12 @@ export default defineConfig({
   server: {
     port: 4455,
     strictPort: true,
+    proxy: {
+      '/api/ai': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
+    },
   },
   resolve: {
     alias: {

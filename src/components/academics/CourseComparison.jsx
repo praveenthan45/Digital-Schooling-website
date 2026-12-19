@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { GRADE_BANDS } from '@/mockData/programs';
 import { STAGE_DETAILS } from '@/mockData/academicDiscovery';
+import { useLiveFeeSchedule } from '@/services/feeScheduleStore';
 import { formatINR } from '@/utils/formatters';
 import { cn } from '@/utils/cn';
 
 export function CourseComparison() {
   const [selectedIds, setSelectedIds] = useState(['primary', 'middle', 'hsc']);
+  const { fees: liveFees } = useLiveFeeSchedule();
+  const feeMap = Object.fromEntries(liveFees.map((f) => [f.bandId, f.annualFee]));
 
   const toggleStage = (id) => {
     setSelectedIds((prev) => {
@@ -97,7 +100,7 @@ export function CourseComparison() {
               <td className="px-5 py-3.5 font-semibold text-foreground">Annual Tuition (INR)</td>
               {compared.map((b) => (
                 <td key={b.id} className="px-5 py-3.5 font-display font-bold text-primary">
-                  {formatINR(b.annualFeeINR)}/yr
+                  {formatINR(feeMap[b.id] ?? b.annualFeeINR)}/yr
                 </td>
               ))}
             </tr>

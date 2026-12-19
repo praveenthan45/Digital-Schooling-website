@@ -1,3 +1,6 @@
+import { FEE_SCHEDULE_INR } from '@/mockData/admissions';
+import { formatINR } from '@/utils/formatters';
+
 export const FAQ_CATEGORIES = [
   'All',
   'Curriculum & Tamil Medium',
@@ -46,8 +49,7 @@ export const FAQ_ITEMS = [
     id: 'faq-6',
     category: 'Fees & Scholarships',
     question: 'What are the annual fees in INR and are installment options available?',
-    answer:
-      'Annual tuition starts at ₹24,000/year for LKG–UKG, ₹32,000/year for Classes 1–5, ₹38,000/year for Classes 6–8, ₹44,000/year for Classes 9–10, and ₹52,000/year for Classes 11–12. Term-wise (3 installments) and zero-cost monthly UPI/EMI plans are available.',
+    answer: `Annual tuition starts at ${FEE_SCHEDULE_INR.map((f) => `${formatINR(f.annualFee)}/year for ${f.label}`).join(', ')}. Term-wise (3 installments) and zero-cost monthly UPI/EMI plans are available.`,
   },
   {
     id: 'faq-7',

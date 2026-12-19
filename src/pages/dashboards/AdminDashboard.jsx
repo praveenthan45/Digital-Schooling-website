@@ -7,10 +7,12 @@ import {
   IndianRupee,
   Settings,
   Plus,
+  Sparkles,
 } from 'lucide-react';
 import { DashboardShell } from '@/components/dashboard/DashboardShell';
 import { DataTable } from '@/components/dashboard/DataTable';
 import { SimpleBarChart } from '@/components/dashboard/SimpleBarChart';
+import { KalviAiKnowledgeManager } from '@/components/dashboard/KalviAiKnowledgeManager';
 import { ADMIN_DATA, TEACHER_DATA } from '@/mockData/dashboardsData';
 import { GRADE_BANDS } from '@/mockData/programs';
 import { getAllCurricula } from '@/config/curricula.config';
@@ -27,6 +29,7 @@ const ADMIN_NAV = [
   { label: 'Academics & Timetables', path: '/admin/academics', icon: BookOpen },
   { label: 'INR Fees & Reports', path: '/admin/finance', icon: IndianRupee },
   { label: 'Content, Events & Support', path: '/admin/operations', icon: Settings },
+  { label: 'Kalvi AI Knowledge', path: '/admin/kalvi-ai', icon: Sparkles },
 ];
 
 export function AdminDashboardLayout() {
@@ -415,4 +418,8 @@ export function AdminOperationsPage() {
       </Modal>
     </div>
   );
+}
+
+export function AdminKalviAiKnowledgePage() {
+  return <KalviAiKnowledgeManager />;
 }

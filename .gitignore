@@ -7,10 +7,46 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Node / Vite build
 node_modules
 dist
 dist-ssr
 *.local
+
+# Environment files & secrets (keep only *.example templates)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# TLS certificates & private keys
+*.pem
+*.key
+*.crt
+deploy/nginx/certs/*
+!deploy/nginx/certs/.gitkeep
+
+# Python runtime & virtualenvs
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases, vector stores, backups & confidential uploads
+backend/data/chroma/
+backend/data/kalvi_memory.db*
+backend/data/approved_docs/*
+!backend/data/approved_docs/school-policies.txt
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.sql.gz
+*.dump
+backups/
 
 # Editor directories and files
 .vscode/*

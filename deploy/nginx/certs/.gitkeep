@@ -1,0 +1,2 @@
+# Place TLS fullchain.pem and privkey.pem here on the production host only.
+# Never commit certificate or private key files to Git.

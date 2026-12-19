@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   MapPin,
   RotateCcw,
@@ -8,7 +8,9 @@ import {
   BookOpen,
   Languages,
   Search,
+  AlertCircle,
 } from 'lucide-react';
+import { useDemoAuth } from '@/context/DemoAuthContext';
 import {
   SOUTH_INDIA_STATES_META,
   getFeeBandKeyForGrade,
@@ -42,7 +44,19 @@ const PROGRAM_TYPES = [
 ];
 
 export function SchoolDiscoveryPage() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { parentAccount } = useDemoAuth();
+  const [enrollAlertProgram, setEnrollAlertProgram] = useState(null);
+
+  const handleApplyToSchool = (prog) => {
+    if (!parentAccount) {
+      setSelectedProgram(null);
+      setEnrollAlertProgram(prog);
+      return;
+    }
+    navigate(`/admissions/apply?schoolId=${encodeURIComponent(prog.id)}&program=${encodeURIComponent(prog.title)}`);
+  };
 
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [stateFilter, setStateFilter] = useState(searchParams.get('state') || 'All States');
@@ -487,7 +501,7 @@ export function SchoolDiscoveryPage() {
                             <Button
                               variant="accent"
                               size="sm"
-                              to={`/enroll?schoolId=${encodeURIComponent(prog.id)}&program=${encodeURIComponent(prog.title)}`}
+                              onClick={() => handleApplyToSchool(prog)}
                             >
                               Apply Now
                               <ArrowRight className="h-4 w-4" />
@@ -562,19 +576,55 @@ export function SchoolDiscoveryPage() {
               <Button variant="outline" onClick={() => setSelectedProgram(null)}>
                 Close
               </Button>
-              <Button
-                variant="accent"
-                to={
-                  selectedProgram.isAvailableDemo
-                    ? `/enroll?schoolId=${encodeURIComponent(selectedProgram.id)}&program=${encodeURIComponent(selectedProgram.title)}`
-                    : '/admissions/book-demo'
-                }
-              >
-                {selectedProgram.isAvailableDemo ? 'Proceed to Apply' : 'Book Info Session'}
-              </Button>
+              {selectedProgram.isAvailableDemo ? (
+                <Button variant="accent" onClick={() => handleApplyToSchool(selectedProgram)}>
+                  Proceed to Apply
+                </Button>
+              ) : (
+                <Button variant="accent" to="/admissions/book-demo">
+                  Book Info Session
+                </Button>
+              )}
             </div>
           </div>
         )}
+      </Modal>
+
+      {/* Enroll Required Alert Modal */}
+      <Modal
+        open={Boolean(enrollAlertProgram)}
+        onClose={() => setEnrollAlertProgram(null)}
+        title="Enroll Now Required"
+      >
+        <div className="space-y-4">
+          <div className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent/10 p-3.5 text-sm text-foreground">
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <p className="font-bold text-primary">Please enroll and sign in first</p>
+              <p className="mt-1 text-muted-foreground">
+                To apply for{' '}
+                <strong className="text-foreground">
+                  {enrollAlertProgram?.title || 'this school'}
+                </strong>
+                , please create a Parent / Guardian account using <strong>Enroll Now</strong> first.
+                Once logged in with your Parent ID, you can apply directly.
+              </p>
+            </div>
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setEnrollAlertProgram(null)}>
+              Close
+            </Button>
+            <Button
+              variant="accent"
+              to="/enroll"
+              onClick={() => setEnrollAlertProgram(null)}
+            >
+              Enroll Now
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       </Modal>
     </PageTransition>
   );

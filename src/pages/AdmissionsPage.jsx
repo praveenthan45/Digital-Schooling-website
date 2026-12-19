@@ -3,9 +3,9 @@ import { FileText, Calendar, Calculator, ArrowRight } from 'lucide-react';
 import {
   ADMISSION_STEPS,
   INDIAN_DOCUMENT_CHECKLIST,
-  FEE_SCHEDULE_INR,
   ACADEMIC_CALENDAR_IST,
 } from '@/mockData/admissions';
+import { useLiveFeeSchedule } from '@/services/feeScheduleStore';
 import { admissionsService } from '@/services/admissionsService';
 import { useMockQuery } from '@/hooks/useMockQuery';
 import { formatINR } from '@/utils/formatters';
@@ -23,6 +23,7 @@ import { ApplicationTrackingPanel } from '@/components/admissions/ApplicationTra
 import { AdmissionsSupportForms } from '@/components/admissions/AdmissionsSupportForms';
 
 export function AdmissionsPage() {
+  const { fees: liveFees, updatedAt: feesUpdatedAt } = useLiveFeeSchedule();
   const [bandId, setBandId] = useState('primary');
   const [paymentPlan, setPaymentPlan] = useState('annual');
   const [hasSiblingDiscount, setHasSiblingDiscount] = useState(false);
@@ -31,7 +32,7 @@ export function AdmissionsPage() {
 
   const { data: estimate } = useMockQuery(
     () => admissionsService.estimateFee({ bandId, paymentPlan, hasSiblingDiscount }),
-    [bandId, paymentPlan, hasSiblingDiscount]
+    [bandId, paymentPlan, hasSiblingDiscount, feesUpdatedAt]
   );
 
   const handleTrackFromWizard = (newId) => {
@@ -112,7 +113,7 @@ export function AdmissionsPage() {
                 value={bandId}
                 onChange={(e) => setBandId(e.target.value)}
               >
-                {FEE_SCHEDULE_INR.map((f) => (
+                {liveFees.map((f) => (
                   <option key={f.bandId} value={f.bandId}>
                     {f.label}
                   </option>
@@ -189,7 +190,7 @@ export function AdmissionsPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {FEE_SCHEDULE_INR.map((row) => (
+                    {liveFees.map((row) => (
                       <tr key={row.bandId}>
                         <td className="px-4 py-3 font-semibold text-foreground">{row.label}</td>
                         <td className="px-4 py-3 font-bold text-primary">{formatINR(row.annualFee)}</td>

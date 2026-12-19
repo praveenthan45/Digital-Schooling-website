@@ -55,7 +55,7 @@ export const SECTION_PAGES = {
         ],
         items: [
           { title: 'Samacheer Kalvi Blueprints', desc: 'Quarterly, Half-Yearly, SSLC & HSC mock tests graded line-by-line.' },
-          { title: 'Affordable INR Plans', desc: 'Starting at ₹24,000/year with term-wise installments and sibling concessions.' },
+          { title: 'Affordable INR Plans', desc: 'Starting at ₹14,000/year with term-wise installments and sibling concessions.' },
           { title: 'Low-Bandwidth Mode', desc: 'Smooth video & whiteboard audio even on a 4G mobile hotspot.' },
           { title: 'Tamil & English Support', desc: 'Admissions, PTM, and technical helpdesk available in both languages.' },
         ],

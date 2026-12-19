@@ -310,7 +310,7 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
           <Button
             variant="accent"
             size="sm"
-            to="/admissions/apply"
+            to="/schools"
             className="h-9 rounded-lg px-4 text-[13px] font-bold whitespace-nowrap 2xl:h-10 2xl:px-5 2xl:text-sm"
           >
             Apply Now
@@ -445,7 +445,7 @@ export function Navbar({ onOpenSearch, onOpenLogin }) {
               )}
               <Button
                 variant="accent"
-                to="/admissions/apply"
+                to="/schools"
                 onClick={() => setMobileOpen(false)}
               >
                 Apply Now

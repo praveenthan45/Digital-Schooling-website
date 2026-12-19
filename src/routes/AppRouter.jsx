@@ -66,6 +66,7 @@ const AdminRecordsPage = lazyNamed(() => import('@/pages/dashboards/AdminDashboa
 const AdminAcademicsPage = lazyNamed(() => import('@/pages/dashboards/AdminDashboard'), 'AdminAcademicsPage');
 const AdminFinancePage = lazyNamed(() => import('@/pages/dashboards/AdminDashboard'), 'AdminFinancePage');
 const AdminOperationsPage = lazyNamed(() => import('@/pages/dashboards/AdminDashboard'), 'AdminOperationsPage');
+const AdminKalviAiKnowledgePage = lazyNamed(() => import('@/pages/dashboards/AdminDashboard'), 'AdminKalviAiKnowledgePage');
 
 function RouteLoader() {
   return (
@@ -212,6 +213,7 @@ export function AppRouter() {
             <Route path="academics" element={<AdminAcademicsPage />} />
             <Route path="finance" element={<AdminFinancePage />} />
             <Route path="operations" element={<AdminOperationsPage />} />
+            <Route path="kalvi-ai" element={<AdminKalviAiKnowledgePage />} />
           </Route>
         </Routes>
       </Suspense>
